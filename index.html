@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Meri English Tutor</title>
   <style>
     :root {
@@ -20,7 +24,7 @@
       --border: #2a3958;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
 
     body {
       background: radial-gradient(circle at top, #1e1b4b 0%, #0b1120 45%, var(--bg) 100%);
@@ -33,48 +37,49 @@
     }
 
     header {
-      background: rgba(15, 23, 42, 0.94);
+      background: rgba(15, 23, 42, 0.95);
       border-bottom: 1px solid var(--border);
-      padding: 11px 16px;
+      padding: max(10px, env(safe-area-inset-top)) 14px 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
       flex-shrink: 0;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 9px; }
     .avatar {
-      width: 40px; height: 40px; border-radius: 50%;
+      width: 36px; height: 36px; border-radius: 50%;
       background: linear-gradient(135deg, var(--primary), var(--accent));
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.3rem; flex-shrink: 0;
+      font-size: 1.2rem; flex-shrink: 0;
     }
-    .brand h1 { font-size: 1.12rem; font-weight: 800; line-height: 1.2; }
-    .brand p { font-size: 0.75rem; color: var(--muted); }
+    .brand h1 { font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
+    .brand p { font-size: 0.72rem; color: var(--muted); }
 
-    .header-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+    .header-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
     .mode-switch {
       display: inline-flex; background: #0b1120; border: 1px solid var(--border);
       border-radius: 999px; padding: 2px; gap: 2px;
     }
     .mode-btn {
-      border: none; background: transparent; color: var(--muted); font-size: 0.74rem;
-      font-weight: 700; padding: 5px 10px; border-radius: 999px; cursor: pointer;
+      border: none; background: transparent; color: var(--muted); font-size: 0.72rem;
+      font-weight: 700; padding: 5px 9px; border-radius: 999px; cursor: pointer;
     }
     .mode-btn.active { background: var(--primary); color: #fff; }
 
     .btn {
-      border: none; border-radius: 10px; padding: 8px 13px; font-weight: 600;
-      font-size: 0.84rem; cursor: pointer; color: #fff; background: var(--primary);
+      border: none; border-radius: 10px; padding: 9px 14px; font-weight: 600;
+      font-size: 0.85rem; cursor: pointer; color: #fff; background: var(--primary);
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      transition: 0.15s;
+      transition: 0.15s; min-height: 36px;
     }
-    .btn:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn:hover:not(:disabled) { filter: brightness(1.1); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-sm { padding: 6px 11px; font-size: 0.79rem; border-radius: 8px; }
+    .btn-sm { padding: 7px 11px; font-size: 0.79rem; border-radius: 9px; min-height: 34px; }
     .btn-sec { background: var(--card-2); border: 1px solid var(--border); color: var(--text); }
     .btn-green { background: var(--green); }
     .btn-red { background: var(--red); }
@@ -83,28 +88,29 @@
     main {
       flex: 1;
       overflow-y: auto;
-      padding: 15px;
+      -webkit-overflow-scrolling: touch;
+      padding: 13px;
       width: 100%;
       max-width: 860px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 13px;
     }
 
-    .welcome-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 4px; }
+    .welcome-chips { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-top: 2px; }
     .chip {
       background: var(--card); border: 1px solid var(--border); color: #e2e8f0;
-      padding: 8px 14px; border-radius: 999px; font-size: 0.83rem; font-weight: 600;
+      padding: 8px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
       cursor: pointer; transition: 0.15s;
     }
-    .chip:hover { border-color: var(--accent); background: var(--card-2); }
+    .chip:active { background: var(--card-2); border-color: var(--accent); }
 
-    .msg { max-width: 94%; display: flex; flex-direction: column; gap: 8px; }
-    .msg.user { align-self: flex-end; }
+    .msg { max-width: 96%; display: flex; flex-direction: column; gap: 8px; }
+    .msg.user { align-self: flex-end; max-width: 86%; }
     .msg.tutor { align-self: flex-start; width: 100%; max-width: 790px; }
 
-    .bubble { padding: 12px 15px; border-radius: 16px; font-size: 0.95rem; line-height: 1.55; }
+    .bubble { padding: 12px 14px; border-radius: 16px; font-size: 0.94rem; line-height: 1.52; word-break: break-word; }
     .msg.user .bubble { background: linear-gradient(135deg, var(--primary), #4338ca); color: #fff; border-bottom-right-radius: 4px; }
     .msg.tutor .bubble { background: var(--card); border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 4px; }
 
@@ -113,24 +119,24 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px;
       margin-top: 10px;
     }
-    .p-en { font-size: 1.2rem; font-weight: 800; color: #f8fafc; margin-bottom: 4px; }
-    .p-hi { font-size: 0.92rem; color: #6ee7b7; font-weight: 600; margin-bottom: 3px; }
-    .p-say { font-size: 0.84rem; color: #7dd3fc; margin-bottom: 10px; }
-    .p-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .p-en { font-size: 1.15rem; font-weight: 800; color: #f8fafc; margin-bottom: 4px; line-height: 1.38; }
+    .p-hi { font-size: 0.91rem; color: #6ee7b7; font-weight: 600; margin-bottom: 3px; }
+    .p-say { font-size: 0.82rem; color: #7dd3fc; margin-bottom: 10px; }
+    .p-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
     .p-feedback {
       margin-top: 10px; padding: 10px 12px; border-radius: 10px;
-      background: var(--card); border: 1px solid var(--border); font-size: 0.88rem;
+      background: var(--card); border: 1px solid var(--border); font-size: 0.87rem;
     }
     .p-feedback.good { border-color: var(--green); background: rgba(16, 185, 129, 0.12); }
     .p-feedback.retry { border-color: var(--amber); background: rgba(245, 158, 11, 0.1); }
     .p-feedback.listening { border-color: var(--red); background: rgba(239, 68, 68, 0.12); }
 
     .word-chip {
-      display: inline-block; padding: 3px 8px; margin: 2px; border-radius: 7px;
+      display: inline-block; padding: 5px 9px; margin: 3px; border-radius: 8px;
       font-weight: 700; font-size: 0.92rem; cursor: pointer;
     }
     .word-chip.ok { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
@@ -144,26 +150,27 @@
     }
 
     .next-tip {
-      margin-top: 10px; font-size: 0.85rem; color: #fde68a;
+      margin-top: 10px; font-size: 0.83rem; color: #fde68a;
       background: rgba(245, 158, 11, 0.08); padding: 8px 11px; border-radius: 9px;
     }
 
     footer {
-      background: rgba(15, 23, 42, 0.96);
+      background: rgba(15, 23, 42, 0.97);
       border-top: 1px solid var(--border);
-      padding: 11px 14px;
+      padding: 10px 12px max(10px, env(safe-area-inset-bottom));
       flex-shrink: 0;
     }
     .composer-wrap { max-width: 860px; margin: 0 auto; display: flex; gap: 8px; align-items: center; }
     .composer-wrap input {
       flex: 1; background: #0b1120; border: 1px solid var(--border);
-      color: var(--text); padding: 12px 14px; border-radius: 12px;
-      font-size: 0.95rem; outline: none; min-width: 0;
+      color: var(--text); padding: 11px 13px; border-radius: 12px;
+      font-size: 16px; outline: none; min-width: 0;
     }
     .composer-wrap input:focus { border-color: var(--accent); }
-    .status-bar { max-width: 860px; margin: 5px auto 0; font-size: 0.77rem; color: var(--muted); text-align: center; min-height: 16px; }
+    .composer-btns { display: flex; gap: 7px; flex-shrink: 0; }
+    .status-bar { max-width: 860px; margin: 5px auto 0; font-size: 0.74rem; color: var(--muted); text-align: center; min-height: 15px; }
 
-    .status-dot { font-size: 0.73rem; padding: 3px 9px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+    .status-dot { font-size: 0.71rem; padding: 4px 9px; border-radius: 999px; font-weight: 700; cursor: pointer; }
     .status-dot.ok { background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.45); }
     .status-dot.warn { background: rgba(245,158,11,0.16); color: #fde68a; border: 1px solid rgba(245,158,11,0.45); }
 
@@ -171,34 +178,38 @@
     .spinner { display: inline-block; width: 13px; height: 13px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 1000; }
-    .modal { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; width: 100%; max-width: 490px; max-height: 92vh; overflow-y: auto; }
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: #cbd5e1; }
-    .field input, .field select { width: 100%; background: #0b1120; border: 1px solid var(--border); color: var(--text); padding: 9px 11px; border-radius: 9px; font-size: 0.9rem; }
-    .field small { display: block; color: var(--muted); font-size: 0.75rem; margin-top: 3px; }
-    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: flex; align-items: center; justify-content: center; padding: 12px; z-index: 1000; }
+    .modal { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 17px; width: 100%; max-width: 490px; max-height: 88dvh; overflow-y: auto; }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 0.81rem; font-weight: 600; margin-bottom: 4px; color: #cbd5e1; }
+    .field input, .field select { width: 100%; background: #0b1120; border: 1px solid var(--border); color: var(--text); padding: 10px 11px; border-radius: 9px; font-size: 16px; }
+    .field small { display: block; color: var(--muted); font-size: 0.74rem; margin-top: 3px; }
+    .row { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
     .between { justify-content: space-between; }
 
-    .diag-box {
-      background: #0b1120; border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; margin-top: 10px; font-size: 0.82rem; line-height: 1.65;
-    }
+    .diag-box { background: #0b1120; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 0.81rem; line-height: 1.65; }
 
     .toast {
-      position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
+      position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
       background: #1e293b; border: 1px solid var(--green); color: #ecfdf5;
-      padding: 9px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.45); z-index: 2000;
+      padding: 9px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.45); z-index: 2000; max-width: 92vw; text-align: center;
     }
     .toast.err { border-color: var(--red); color: #fecaca; }
 
+    /* MOBILE PHONE OPTIMIZATION */
     @media (max-width: 580px) {
-      header { padding: 10px 12px; }
+      header { padding: max(8px, env(safe-area-inset-top)) 10px 8px; }
       .brand p { display: none; }
-      main { padding: 12px; }
-      .p-en { font-size: 1.08rem; }
-      .composer-wrap button { padding: 11px 12px; font-size: 0.82rem; }
+      .header-actions { width: 100%; justify-content: space-between; }
+      main { padding: 10px; gap: 10px; }
+      .bubble { padding: 11px 12px; font-size: 0.92rem; }
+      .p-en { font-size: 1.07rem; }
+      .p-actions .btn-sm { flex: 1 1 auto; min-height: 40px; }
+      .p-actions .act-repeat { flex: 1 1 100%; min-height: 42px; font-size: 0.88rem; }
+      .composer-wrap { flex-direction: column; align-items: stretch; gap: 7px; }
+      .composer-btns { width: 100%; }
+      .composer-btns .btn { flex: 1; min-height: 44px; font-size: 0.92rem; }
     }
   </style>
 </head>
@@ -216,9 +227,11 @@
         <button class="mode-btn active" id="modeSpeakerBtn">🔊 Speaker</button>
         <button class="mode-btn" id="modeEarphoneBtn">🎧 Earphone</button>
       </div>
-      <span class="status-dot warn" id="apiPill">API Key</span>
-      <button class="btn btn-sec btn-sm" id="newChatBtn">+ Naya</button>
-      <button class="btn btn-sec btn-sm" id="settingsBtn">⚙️</button>
+      <div class="row" style="gap:5px;">
+        <span class="status-dot warn" id="apiPill">API Key</span>
+        <button class="btn btn-sec btn-sm" id="newChatBtn">+ Naya</button>
+        <button class="btn btn-sec btn-sm" id="settingsBtn">⚙️</button>
+      </div>
     </div>
   </header>
 
@@ -226,11 +239,13 @@
 
   <footer>
     <div class="composer-wrap">
-      <input type="text" id="userInput" placeholder="Koi bhi topic ya sawaal likho (Hindi, Hinglish ya English)..." />
-      <button class="btn btn-green" id="askMicBtn">🎤 Poocho</button>
-      <button class="btn" id="sendBtn">Bhejo</button>
+      <input type="text" id="userInput" placeholder="Koi bhi topic ya sawaal likho..." />
+      <div class="composer-btns">
+        <button class="btn btn-green" id="askMicBtn">🎤 Poocho</button>
+        <button class="btn" id="sendBtn">Bhejo</button>
+      </div>
     </div>
-    <div class="status-bar" id="statusBar">Ready — koi bhi topic pucho ya upar sentence par "▶ Suno &amp; Peeche Bolo" dabao!</div>
+    <div class="status-bar" id="statusBar">Ready — koi topic pucho ya "▶ Suno &amp; Peeche Bolo" dabao!</div>
   </footer>
 
   <!-- SETTINGS MODAL -->
@@ -243,7 +258,7 @@
       <div class="field">
         <label>Gemini API Key (Free: aistudio.google.com)</label>
         <input type="password" id="apiKeyInput" placeholder="AIza..." />
-        <small>Key sirf aapke browser mein safe rehti hai.</small>
+        <small>Key sirf isi browser/device mein save rehti hai (PC aur Phone par alag-alag).</small>
       </div>
       <div class="field">
         <label>AI Model (Auto-Fallback ON)</label>
@@ -308,7 +323,6 @@
       "gemini-4-hydrogen"
     ];
 
-    // Keep same localStorage key ("sp_settings") so existing API key stays saved!
     const settings = Object.assign({
       apiKey: "", model: "gemini-3.5-flash-lite", voiceName: "", rate: 0.9,
       audioMode: "speaker", echoGapSec: 1.3, beepEnabled: true, autoSpeak: true,
@@ -384,7 +398,6 @@
       document.body.appendChild(el); setTimeout(() => el.remove(), 3000);
     }
 
-    // ======== BEEP CHIME ========
     let audioCtx = null;
     function ensureCtx() {
       try {
@@ -410,14 +423,13 @@
       } catch (_) {}
     }
 
-    // ======== SPEAKER / EARPHONE MODE ========
     function applyModeUI() {
       const sp = settings.audioMode !== "earphone";
       document.getElementById("modeSpeakerBtn").classList.toggle("active", sp);
       document.getElementById("modeEarphoneBtn").classList.toggle("active", !sp);
     }
-    document.getElementById("modeSpeakerBtn").onclick = () => { ensureCtx(); settings.audioMode = "speaker"; STORE.set("sp_settings", settings); applyModeUI(); toast("🔊 Speaker Mode ON (Beep + Echo Wait)"); };
-    document.getElementById("modeEarphoneBtn").onclick = () => { ensureCtx(); settings.audioMode = "earphone"; STORE.set("sp_settings", settings); applyModeUI(); toast("🎧 Earphone Mode ON (Fast)"); };
+    document.getElementById("modeSpeakerBtn").onclick = () => { ensureCtx(); settings.audioMode = "speaker"; STORE.set("sp_settings", settings); applyModeUI(); toast("🔊 Speaker Mode ON"); };
+    document.getElementById("modeEarphoneBtn").onclick = () => { ensureCtx(); settings.audioMode = "earphone"; STORE.set("sp_settings", settings); applyModeUI(); toast("🎧 Earphone Mode ON"); };
     applyModeUI();
 
     async function waitEcho(onTick) {
@@ -438,7 +450,6 @@
       }
     }
 
-    // ======== VOICE (TTS) — FIXED CHROME CANCEL RACE ========
     let voices = [];
     function loadVoices() {
       if (!("speechSynthesis" in window)) return;
@@ -457,7 +468,7 @@
         window.speechSynthesis.cancel();
         if (window.speechSynthesis.paused) window.speechSynthesis.resume();
       } catch (_) {}
-      await new Promise(r => setTimeout(r, 60)); // prevents Chrome silent utterance bug
+      await new Promise(r => setTimeout(r, 60));
       const clean = String(text || "").replace(/[*_`#>-]+/g, " ").replace(/\s+/g, " ").trim();
       if (!clean) return;
       await new Promise(resolve => {
@@ -479,7 +490,6 @@
       });
     }
 
-    // ======== GEMINI API (THOUGHT-FILTER + JSON MODE + AUTO-FALLBACK) ========
     let activeModel = settings.model;
     function updatePill(m) {
       const p = document.getElementById("apiPill");
@@ -506,20 +516,13 @@
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(settings.apiKey)}`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              system_instruction: { parts: [{ text: systemText }] },
-              contents,
-              generationConfig: genCfg
-            })
+            body: JSON.stringify({ system_instruction: { parts: [{ text: systemText }] }, contents, generationConfig: genCfg })
           });
           const data = await res.json().catch(() => ({}));
           if (res.ok) {
-            // Skip internal thought parts so JSON parsing never breaks
             const text = (data?.candidates?.[0]?.content?.parts || [])
               .filter(p => !p.thought && typeof p.text === "string")
-              .map(p => p.text)
-              .join("")
-              .trim();
+              .map(p => p.text).join("").trim();
             if (text) {
               if (model !== activeModel) { activeModel = model; if (i > 0) toast(`⚡ Switched to ${model}`); }
               updatePill(model);
@@ -530,11 +533,9 @@
           }
           const msg = data?.error?.message || `HTTP ${res.status}`;
           lastErr = msg;
-          // Immediately stop if API key itself is invalid (Google returns 400 or 401/403)
           if (res.status === 401 || /api key not valid|invalid api key|API_KEY_INVALID/i.test(msg)) {
             throw new Error("API key galat hai — ⚙️ Settings mein check karein.");
           }
-          // If model doesn't support responseMimeType, retry once without it? Fall through safely to next model.
           if (!([400, 404, 429, 500, 502, 503, 504].includes(res.status) || /high demand|overloaded|quota|rate|not found|unavailable/i.test(msg))) {
             throw new Error(msg);
           }
@@ -555,7 +556,6 @@
       }
     }
 
-    // ======== SMART WORD CHECK (CONTRACTIONS + DIGITS + FUZZY) ========
     function normalizeTokens(str) {
       const raw = String(str || "").toLowerCase().replace(/[’`]/g, "'").match(/[a-z0-9']+/g) || [];
       const out = [];
@@ -578,66 +578,46 @@
     function checkWords(target, heard) {
       const rawT = target.trim().split(/\s+/).filter(Boolean);
       const hN = normalizeTokens(heard);
-      // Compare each display word against heard normalized pool in order
       const displayGroups = rawT.map(w => normalizeTokens(w));
-      const flatTarget = [];
-      const flatOwner = [];
+      const flatTarget = [], flatOwner = [];
       displayGroups.forEach((grp, idx) => grp.forEach(tok => { flatTarget.push(tok); flatOwner.push(idx); }));
-
       const m = flatTarget.length, n = hN.length;
       const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
       for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--) {
         const s = sim(flatTarget[i], hN[j]);
         dp[i][j] = s >= 0.65 ? s + dp[i + 1][j + 1] : Math.max(dp[i + 1][j], dp[i][j + 1]);
       }
-
-      const tokenStatus = Array(m).fill("miss");
-      const tokenHeard = Array(m).fill("");
+      const tokenStatus = Array(m).fill("miss"), tokenHeard = Array(m).fill("");
       let i = 0, j = 0;
       while (i < m) {
         if (j < n && sim(flatTarget[i], hN[j]) >= 0.65 && dp[i][j] >= Math.max(dp[i + 1][j], dp[i][j + 1])) {
           const s = sim(flatTarget[i], hN[j]);
-          tokenStatus[i] = s === 1 ? "ok" : "close";
-          tokenHeard[i] = hN[j];
-          i++; j++;
+          tokenStatus[i] = s === 1 ? "ok" : "close"; tokenHeard[i] = hN[j]; i++; j++;
         } else if (j < n && dp[i][j + 1] > dp[i + 1][j]) j++;
-        else { i++; }
+        else i++;
       }
-
       const out = rawT.map((word, idx) => {
-        const idxs = [];
-        flatOwner.forEach((ow, k) => { if (ow === idx) idxs.push(k); });
+        const idxs = []; flatOwner.forEach((ow, k) => { if (ow === idx) idxs.push(k); });
         let status = "ok", heardW = "";
         for (const k of idxs) {
           if (tokenStatus[k] === "miss") { status = "miss"; break; }
           if (tokenStatus[k] === "close") { status = "close"; heardW = tokenHeard[k]; }
         }
-        const clean = word.toLowerCase().replace(/[^a-z0-9']/g, "");
-        return { target: word, clean, status, heard: heardW };
+        return { target: word, clean: word.toLowerCase().replace(/[^a-z0-9']/g, ""), status, heard: heardW };
       });
-
-      const ok = out.filter(x => x.status === "ok").length;
-      const close = out.filter(x => x.status === "close").length;
-      const acc = out.length ? Math.round(((ok + close * 0.65) / out.length) * 100) : 0;
-      return { out, acc };
+      const ok = out.filter(x => x.status === "ok").length, close = out.filter(x => x.status === "close").length;
+      return { out, acc: out.length ? Math.round(((ok + close * 0.65) / out.length) * 100) : 0 };
     }
 
-    // ======== MIC CONTROLLER (SUPPORTS STOP ANYTIME) ========
-    let activeRec = null;
-    let askMicActive = false;
-
-    function stopActiveRec() {
-      if (activeRec) {
-        try { activeRec.stop(); } catch (_) {}
-      }
-    }
+    let activeRec = null, askMicActive = false;
+    function stopActiveRec() { if (activeRec) { try { activeRec.stop(); } catch (_) {} } }
 
     function listenOnce(lang, onInterim) {
       return new Promise(resolve => {
-        if (!SpeechRecognition) { toast("Voice ke liye Chrome ya Edge browser use karein!", true); return resolve(""); }
+        if (!SpeechRecognition) { toast("Chrome browser mein kholein (mic ke liye)!", true); return resolve({ heard: "", blocked: true }); }
         window.speechSynthesis && window.speechSynthesis.cancel();
         if (activeRec) { try { activeRec.abort(); } catch (_) {} activeRec = null; }
-        let heard = "", done = false;
+        let heard = "", done = false, blocked = false;
         const rec = new SpeechRecognition();
         activeRec = rec;
         rec.lang = lang || "en-IN";
@@ -650,15 +630,14 @@
           onInterim && onInterim(heard);
         };
         rec.onerror = e => {
-          if (e.error === "not-allowed") toast("Microphone permission allow karein!", true);
-          if (!done) { done = true; activeRec = null; resolve(heard); }
+          if (e.error === "not-allowed" || e.error === "service-not-allowed") { blocked = true; toast("Chrome mein Mic permission allow karein!", true); }
+          if (!done) { done = true; activeRec = null; resolve({ heard, blocked }); }
         };
-        rec.onend = () => { if (!done) { done = true; activeRec = null; resolve(heard); } };
-        try { rec.start(); } catch (_) { resolve(""); }
+        rec.onend = () => { if (!done) { done = true; activeRec = null; resolve({ heard, blocked }); } };
+        try { rec.start(); } catch (_) { blocked = true; resolve({ heard: "", blocked: true }); }
       });
     }
 
-    // ======== PRACTICE SENTENCE CARD ========
     function buildPracticeCard(item) {
       const card = document.createElement("div");
       card.className = "practice-card";
@@ -702,29 +681,27 @@
           });
           fb.className = "p-feedback listening";
           fb.innerHTML = `🎤 <strong>Ab aapki baari! Bolo:</strong> "${esc(item.en)}"`;
-          const heard = await listenOnce("en-IN", txt => {
+          const { heard, blocked } = await listenOnce("en-IN", txt => {
             fb.innerHTML = `🎤 Sun rahi hoon: <em>${esc(txt)}</em>`;
           });
           stopBtn.classList.add("hidden");
 
           if (!heard) {
             fb.className = "p-feedback retry";
-            fb.innerHTML = `Aawaz nahi mili — <strong>"🎤 Sirf Bolo"</strong> dabakar dobara koshish karo!`;
+            fb.innerHTML = blocked
+              ? `📱 Phone browser ne auto-mic rok diya — niche <strong>"🎤 Sirf Bolo"</strong> button seedha dabao!`
+              : `Aawaz nahi mili — <strong>"🎤 Sirf Bolo"</strong> dabakar dobara koshish karo!`;
             return;
           }
 
           const res = checkWords(item.en, heard);
-          const chips = res.out.map(r => `<span class="word-chip ${r.status}" data-w="${esc(r.target)}" title="Click karke dheere suno">${esc(r.target)}</span>`).join(" ");
+          const chips = res.out.map(r => `<span class="word-chip ${r.status}" data-w="${esc(r.target)}">${esc(r.target)}</span>`).join(" ");
           const wrong = res.out.filter(r => r.status !== "ok").slice(0, 3);
 
           if (res.acc >= 80) {
             playBeep("good");
             fb.className = "p-feedback good";
-            fb.innerHTML = `
-              <div><strong>🎉 Shabash! ${res.acc}% bilkul sahi bola!</strong></div>
-              <div style="margin:6px 0;">${chips}</div>
-              <div style="font-size:0.82rem; color:#a7f3d0;">Aapne bola: "${esc(heard)}"</div>
-            `;
+            fb.innerHTML = `<div><strong>🎉 Shabash! ${res.acc}% bilkul sahi bola!</strong></div><div style="margin:6px 0;">${chips}</div><div style="font-size:0.82rem; color:#a7f3d0;">Aapne bola: "${esc(heard)}"</div>`;
             speak("Great job! Very nice!");
           } else {
             playBeep("retry");
@@ -732,25 +709,16 @@
             const fixesHtml = wrong.map(w => {
               const off = PHONETICS[w.clean];
               const say = off ? off.say : w.clean.toUpperCase();
-              const tip = off ? off.tip : (w.heard ? `Mic ne "${w.heard}" suna — is word ko dheere aur saaf bolo.` : `Yeh word miss hua — slow sun kar dobara bolo.`);
+              const tip = off ? off.tip : (w.heard ? `Mic ne "${w.heard}" suna — dheere aur saaf bolo.` : `Yeh word miss hua — slow sun kar dobara bolo.`);
               return `<div class="fix-row" data-fix="${esc(w.clean)}">
                 <div><strong style="color:#fca5a5;">${esc(w.target)}</strong> → <span style="color:#7dd3fc; font-weight:700;" class="fsay">${esc(say)}</span><br/><small style="color:#cbd5e1;" class="ftip">${esc(tip)}</small></div>
                 <button class="btn btn-sec btn-sm hear-w" data-w="${esc(w.target)}">🐢 Suno</button>
               </div>`;
             }).join("");
-
-            fb.innerHTML = `
-              <div><strong>💡 ${res.acc}% — Koi baat nahi! Galat words yahan se seekho:</strong></div>
-              <div style="margin:6px 0;">${chips}</div>
-              <div style="font-size:0.82rem; color:#cbd5e1;">Aapne bola: "${esc(heard)}"</div>
-              ${fixesHtml}
-            `;
+            fb.innerHTML = `<div><strong>💡 ${res.acc}% — Galat words yahan se seekho:</strong></div><div style="margin:6px 0;">${chips}</div><div style="font-size:0.82rem; color:#cbd5e1;">Aapne bola: "${esc(heard)}"</div>${fixesHtml}`;
             fb.querySelectorAll(".hear-w").forEach(b => b.onclick = () => speak(b.dataset.w, 0.6));
 
-            if (wrong[0]) {
-              await speak("Let's say it slowly.", 0.95);
-              await speak(wrong[0].target, 0.6);
-            }
+            if (wrong[0]) { await speak("Let's say it slowly.", 0.95); await speak(wrong[0].target, 0.6); }
 
             if (settings.apiKey && wrong.length) {
               try {
@@ -759,15 +727,11 @@
                 const arr = parseJsonSafe(raw);
                 if (Array.isArray(arr)) arr.forEach(a => {
                   const row = fb.querySelector(`[data-fix="${String(a.word || "").toLowerCase().replace(/[^a-z0-9']/g, "")}"]`);
-                  if (row) {
-                    if (a.say) row.querySelector(".fsay").textContent = a.say;
-                    if (a.tip) row.querySelector(".ftip").textContent = a.tip;
-                  }
+                  if (row) { if (a.say) row.querySelector(".fsay").textContent = a.say; if (a.tip) row.querySelector(".ftip").textContent = a.tip; }
                 });
               } catch (_) {}
             }
           }
-
           fb.querySelectorAll(".word-chip").forEach(el => el.onclick = () => speak(el.dataset.w, 0.6));
           chatArea.scrollTop = chatArea.scrollHeight;
         } finally {
@@ -781,52 +745,39 @@
       return card;
     }
 
-    // ======== CHAT MESSAGES ========
     function addUserMsg(text) {
-      const wrap = document.createElement("div");
-      wrap.className = "msg user";
+      const wrap = document.createElement("div"); wrap.className = "msg user";
       wrap.innerHTML = `<div class="bubble">${esc(text)}</div>`;
-      chatArea.appendChild(wrap);
-      chatArea.scrollTop = chatArea.scrollHeight;
+      chatArea.appendChild(wrap); chatArea.scrollTop = chatArea.scrollHeight;
     }
 
     function addTutorMsg({ message, sentences = [], next_tip = "" }) {
-      const wrap = document.createElement("div");
-      wrap.className = "msg tutor";
-      const bubble = document.createElement("div");
-      bubble.className = "bubble";
+      const wrap = document.createElement("div"); wrap.className = "msg tutor";
+      const bubble = document.createElement("div"); bubble.className = "bubble";
       const msgDiv = document.createElement("div");
       msgDiv.innerHTML = esc(message || "").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br/>");
       bubble.appendChild(msgDiv);
       (sentences || []).forEach(s => { if (s && s.en) bubble.appendChild(buildPracticeCard(s)); });
-      if (next_tip) {
-        const tip = document.createElement("div"); tip.className = "next-tip"; tip.innerHTML = `💡 ${esc(next_tip)}`;
-        bubble.appendChild(tip);
-      }
-      wrap.appendChild(bubble);
-      chatArea.appendChild(wrap);
-      chatArea.scrollTop = chatArea.scrollHeight;
+      if (next_tip) { const tip = document.createElement("div"); tip.className = "next-tip"; tip.innerHTML = `💡 ${esc(next_tip)}`; bubble.appendChild(tip); }
+      wrap.appendChild(bubble); chatArea.appendChild(wrap); chatArea.scrollTop = chatArea.scrollHeight;
       return wrap;
     }
 
-    let history = [];
-    let busy = false;
-
+    let history = [], busy = false;
     function showWelcome() {
-      history = [];
-      chatArea.innerHTML = "";
+      history = []; chatArea.innerHTML = "";
       addTutorMsg({
         message: "Namaste! Main aapki personal English Tutor hoon. Kisi bhi topic par pucho — Hindi, Hinglish ya English mein. Shuru karne ke liye niche **▶ Suno & Peeche Bolo** dabao!",
         sentences: [
           { en: "Hi! I want to learn fluent English.", hi: "Namaste! Main saaf English bolna seekhna chahta/chahti hoon.", say: "hai • ai wont too lern FLOO-uhnt ING-lish" },
           { en: "Could you please speak a little slowly?", hi: "Kya aap thoda dheere bol sakte hain?", say: "kood yoo pleez speek uh LIT-uhl SLOH-lee" }
         ],
-        next_tip: "Koi bhi topic niche button se chuno ya apna sawaal likh kar / bol kar pucho!"
+        next_tip: "Niche kisi topic par click karo ya apna sawaal likh kar / bol kar pucho!"
       });
       const chips = document.createElement("div"); chips.className = "welcome-chips";
       [
         "Shuruvaat se English bolna sikhao (Day 1)",
-        "Daily life ke 3 English sentences Hindi ke saath sikhao",
+        "Daily life ke 3 English sentences Hindi ke saath",
         "Office aur interview ke liye English sikhao",
         "Market mein shopping ki English sikhao",
         "Comfortable, Vegetable, Wednesday sahi kaise bolein?"
@@ -842,8 +793,7 @@
     document.getElementById("newChatBtn").onclick = () => {
       window.speechSynthesis && window.speechSynthesis.cancel();
       if (activeRec) { try { activeRec.abort(); } catch (_) {} activeRec = null; }
-      showWelcome();
-      toast("Naya lesson shuru!");
+      showWelcome(); toast("Naya lesson shuru!");
     };
 
     async function sendMessage() {
@@ -851,19 +801,12 @@
       const text = userInput.value.trim();
       if (!text) { toast("Koi sawaal likho ya 🎤 Poocho dabao!", true); return; }
       if (!settings.apiKey) { openSettings(); toast("Pehle ⚙️ Settings mein apni free Gemini API key daalein!", true); return; }
-
-      ensureCtx();
-      busy = true; sendBtn.disabled = true; sendBtn.textContent = "...";
-      userInput.value = "";
-      addUserMsg(text);
-      history.push({ role: "user", parts: [{ text }] });
-
-      const waitWrap = document.createElement("div");
-      waitWrap.className = "msg tutor";
+      ensureCtx(); busy = true; sendBtn.disabled = true; sendBtn.textContent = "...";
+      userInput.value = ""; addUserMsg(text); history.push({ role: "user", parts: [{ text }] });
+      const waitWrap = document.createElement("div"); waitWrap.className = "msg tutor";
       waitWrap.innerHTML = `<div class="bubble"><span class="spinner"></span> &nbsp;Tutor soch rahi hai...</div>`;
       chatArea.appendChild(waitWrap); chatArea.scrollTop = chatArea.scrollHeight;
       statusBar.textContent = "Tutor jawab bana rahi hai...";
-
       try {
         const sys = `You are a warm, patient personal English speaking tutor for an Indian learner who speaks Hindi/Hinglish.
 They can ask about ANY topic in Hindi, Hinglish, or English (daily life, travel, office, grammar, pronunciation, meaning of any sentence, or conversation).
@@ -875,7 +818,6 @@ Rules:
    - "say": easy syllable sound guide like "kood yoo pleez ri-PEET that"
 3. Give 1 short encouraging line in "next_tip".
 4. Output JSON ONLY: {"message":"...","sentences":[{"en":"...","hi":"...","say":"..."}],"next_tip":"..."}`;
-
         const raw = await askGemini(sys, history.slice(-14), 0.65, true);
         waitWrap.remove();
         const parsed = parseJsonSafe(raw);
@@ -893,36 +835,28 @@ Rules:
         }
         statusBar.textContent = "Sentence par '▶ Suno & Peeche Bolo' dabao! (" + activeModel + ")";
       } catch (err) {
-        waitWrap.remove();
-        history.pop();
+        waitWrap.remove(); history.pop();
         addTutorMsg({ message: "⚠️ " + err.message, sentences: [] });
         statusBar.textContent = "Error — dobara try karo.";
-      } finally {
-        busy = false; sendBtn.disabled = false; sendBtn.textContent = "Bhejo";
-      }
+      } finally { busy = false; sendBtn.disabled = false; sendBtn.textContent = "Bhejo"; }
     }
 
     sendBtn.onclick = sendMessage;
     userInput.onkeydown = e => { if (e.key === "Enter") sendMessage(); };
 
-    // Clicking red mic stops & sends cleanly!
     askMicBtn.onclick = async () => {
       if (busy) return;
       if (askMicActive) { stopActiveRec(); return; }
-      ensureCtx();
-      askMicActive = true;
-      askMicBtn.textContent = "⏹ Roko";
-      askMicBtn.className = "btn btn-red";
-      statusBar.textContent = "🎤 Boliye — koi bhi sawaal ya topic (Hindi/English)...";
-      const heard = await listenOnce("en-IN", txt => { userInput.value = txt; });
+      ensureCtx(); askMicActive = true;
+      askMicBtn.textContent = "⏹ Roko"; askMicBtn.className = "btn btn-red";
+      statusBar.textContent = "🎤 Boliye — koi bhi sawaal ya topic...";
+      const { heard } = await listenOnce("en-IN", txt => { userInput.value = txt; });
       askMicActive = false;
-      askMicBtn.textContent = "🎤 Poocho";
-      askMicBtn.className = "btn btn-green";
+      askMicBtn.textContent = "🎤 Poocho"; askMicBtn.className = "btn btn-green";
       if (heard) { userInput.value = heard; sendMessage(); }
       else { statusBar.textContent = "Aawaz nahi mili — dobara dabao ya type karo."; }
     };
 
-    // ======== SETTINGS & 1-CLICK SELF TEST ========
     function openSettings() {
       document.getElementById("apiKeyInput").value = settings.apiKey;
       const sel = document.getElementById("modelSelect");
@@ -951,23 +885,20 @@ Rules:
     };
 
     document.getElementById("selfTestBtn").onclick = async () => {
-      const box = document.getElementById("diagBox");
-      box.classList.remove("hidden");
-      const lines = [];
-      lines.push(SpeechRecognition ? "✅ Mic Support: Browser ready hai (Chrome/Edge)." : "❌ Mic Support: Chrome ya Edge browser use karein.");
-      lines.push(("speechSynthesis" in window) ? `✅ Voice Speaker: Ready (${voices.length} English voices mili).` : "❌ Voice Speaker: Not supported.");
-      lines.push(checkWords("I'm going at seven", "I am going at 7").acc === 100 ? "✅ Word Checker: Contractions & numbers OK!" : "⚠️ Word Checker issue.");
+      const box = document.getElementById("diagBox"); box.classList.remove("hidden");
+      const lines = [
+        SpeechRecognition ? "✅ Mic Support: Browser ready hai (Chrome/Edge)." : "❌ Mic Support: Chrome browser mein kholein.",
+        ("speechSynthesis" in window) ? `✅ Voice Speaker: Ready (${voices.length} English voices).` : "❌ Voice Speaker: Not supported.",
+        checkWords("I'm going at seven", "I am going at 7").acc === 100 ? "✅ Word Checker: Contractions & numbers OK!" : "⚠️ Word Checker issue.",
+        "🔔 Beep Test: Ding beep bajaya!"
+      ];
       playBeep("start");
-      lines.push("🔔 Beep Test: Ding beep play kiya!");
       box.innerHTML = lines.join("<br/>") + "<br/>⏳ AI Connection test ho raha hai...";
       try {
         settings.apiKey = document.getElementById("apiKeyInput").value.trim();
         settings.model = document.getElementById("modelSelect").value;
-        if (!settings.apiKey) { lines.push("⚠️ AI Key: Pehle API key paste karein."); }
-        else {
-          await askGemini("Reply: OK", [{ role: "user", parts: [{ text: "Hi" }] }], 0.1, false);
-          lines.push(`✅ AI Connection: Working! (Model: ${activeModel})`);
-        }
+        if (!settings.apiKey) lines.push("⚠️ AI Key: Pehle API key paste karein.");
+        else { await askGemini("Reply: OK", [{ role: "user", parts: [{ text: "Hi" }] }], 0.1, false); lines.push(`✅ AI Connection: Working! (${activeModel})`); }
       } catch (e) { lines.push(`❌ AI Connection: ${esc(e.message)}`); }
       box.innerHTML = lines.join("<br/>");
     };
@@ -1003,9 +934,7 @@ Rules:
       settings.echoGapSec = parseFloat(document.getElementById("gapRange").value);
       settings.autoSpeak = document.getElementById("autoSpeakInput").checked;
       settings.beepEnabled = document.getElementById("beepInput").checked;
-      activeModel = settings.model;
-      STORE.set("sp_settings", settings);
-      updatePill();
+      activeModel = settings.model; STORE.set("sp_settings", settings); updatePill();
       if (!settings.apiKey) { document.getElementById("settingsModal").classList.add("hidden"); return; }
       btn.disabled = true; btn.textContent = "Testing..."; msg.textContent = "Connect ho raha hai...";
       try {
