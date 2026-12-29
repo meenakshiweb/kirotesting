@@ -6,14 +6,13 @@
   <meta name="theme-color" content="#0f172a" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Meri English Tutor</title>
+  <title>Meri English Tutor — Step by Step</title>
   <style>
     :root {
       --bg: #070b14;
       --surface: #0f172a;
       --card: #162036;
-      --card-2: #1e2c49;
+      --card-2: #1f2e4d;
       --text: #f8fafc;
       --muted: #94a3b8;
       --primary: #6366f1;
@@ -27,7 +26,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
 
     body {
-      background: radial-gradient(circle at top, #1e1b4b 0%, #0b1120 45%, var(--bg) 100%);
+      background: radial-gradient(circle at top, #1e1b4b 0%, #0b1120 48%, var(--bg) 100%);
       color: var(--text);
       height: 100vh;
       height: 100dvh;
@@ -44,7 +43,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
       flex-shrink: 0;
     }
 
@@ -58,30 +56,24 @@
     .brand h1 { font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
     .brand p { font-size: 0.72rem; color: var(--muted); }
 
-    .header-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-
-    .mode-switch {
-      display: inline-flex; background: #0b1120; border: 1px solid var(--border);
-      border-radius: 999px; padding: 2px; gap: 2px;
-    }
-    .mode-btn {
-      border: none; background: transparent; color: var(--muted); font-size: 0.72rem;
-      font-weight: 700; padding: 5px 9px; border-radius: 999px; cursor: pointer;
-    }
+    .h-actions { display: flex; gap: 6px; align-items: center; }
+    .mode-switch { display: inline-flex; background: #0b1120; border: 1px solid var(--border); border-radius: 999px; padding: 2px; gap: 2px; }
+    .mode-btn { border: none; background: transparent; color: var(--muted); font-size: 0.72rem; font-weight: 700; padding: 5px 9px; border-radius: 999px; cursor: pointer; }
     .mode-btn.active { background: var(--primary); color: #fff; }
 
     .btn {
-      border: none; border-radius: 10px; padding: 9px 14px; font-weight: 600;
-      font-size: 0.85rem; cursor: pointer; color: #fff; background: var(--primary);
-      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-      transition: 0.15s; min-height: 36px;
+      border: none; border-radius: 12px; padding: 11px 16px; font-weight: 700;
+      font-size: 0.92rem; cursor: pointer; color: #fff; background: var(--primary);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: 0.15s; min-height: 42px;
     }
-    .btn:hover:not(:disabled) { filter: brightness(1.1); }
-    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-sm { padding: 7px 11px; font-size: 0.79rem; border-radius: 9px; min-height: 34px; }
+    .btn-sm { padding: 7px 12px; font-size: 0.8rem; border-radius: 9px; min-height: 36px; }
+    .btn-lg { width: 100%; padding: 14px 18px; font-size: 1.02rem; min-height: 50px; border-radius: 14px; }
     .btn-sec { background: var(--card-2); border: 1px solid var(--border); color: var(--text); }
-    .btn-green { background: var(--green); }
+    .btn-green { background: linear-gradient(135deg, #10b981, #059669); }
     .btn-red { background: var(--red); }
     .btn-amber { background: var(--amber); color: #111827; }
 
@@ -89,127 +81,162 @@
       flex: 1;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 13px;
+      padding: 16px 14px;
       width: 100%;
-      max-width: 860px;
+      max-width: 680px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 13px;
     }
-
-    .welcome-chips { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-top: 2px; }
-    .chip {
-      background: var(--card); border: 1px solid var(--border); color: #e2e8f0;
-      padding: 8px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
-      cursor: pointer; transition: 0.15s;
-    }
-    .chip:active { background: var(--card-2); border-color: var(--accent); }
-
-    .msg { max-width: 96%; display: flex; flex-direction: column; gap: 8px; }
-    .msg.user { align-self: flex-end; max-width: 86%; }
-    .msg.tutor { align-self: flex-start; width: 100%; max-width: 790px; }
-
-    .bubble { padding: 12px 14px; border-radius: 16px; font-size: 0.94rem; line-height: 1.52; word-break: break-word; }
-    .msg.user .bubble { background: linear-gradient(135deg, var(--primary), #4338ca); color: #fff; border-bottom-right-radius: 4px; }
-    .msg.tutor .bubble { background: var(--card); border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 4px; }
-
-    .practice-card {
-      background: #0b1120;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: 14px;
-      padding: 13px;
-      margin-top: 10px;
-    }
-    .p-en { font-size: 1.15rem; font-weight: 800; color: #f8fafc; margin-bottom: 4px; line-height: 1.38; }
-    .p-hi { font-size: 0.91rem; color: #6ee7b7; font-weight: 600; margin-bottom: 3px; }
-    .p-say { font-size: 0.82rem; color: #7dd3fc; margin-bottom: 10px; }
-    .p-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-
-    .p-feedback {
-      margin-top: 10px; padding: 10px 12px; border-radius: 10px;
-      background: var(--card); border: 1px solid var(--border); font-size: 0.87rem;
-    }
-    .p-feedback.good { border-color: var(--green); background: rgba(16, 185, 129, 0.12); }
-    .p-feedback.retry { border-color: var(--amber); background: rgba(245, 158, 11, 0.1); }
-    .p-feedback.listening { border-color: var(--red); background: rgba(239, 68, 68, 0.12); }
-
-    .word-chip {
-      display: inline-block; padding: 5px 9px; margin: 3px; border-radius: 8px;
-      font-weight: 700; font-size: 0.92rem; cursor: pointer;
-    }
-    .word-chip.ok { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; }
-    .word-chip.close { background: rgba(245, 158, 11, 0.22); color: #fde68a; }
-    .word-chip.miss { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
-
-    .fix-row {
-      background: #0b1120; border: 1px solid var(--border); border-radius: 9px;
-      padding: 8px 10px; margin-top: 7px; display: flex; justify-content: space-between;
-      align-items: center; gap: 8px; flex-wrap: wrap;
-    }
-
-    .next-tip {
-      margin-top: 10px; font-size: 0.83rem; color: #fde68a;
-      background: rgba(245, 158, 11, 0.08); padding: 8px 11px; border-radius: 9px;
-    }
-
-    footer {
-      background: rgba(15, 23, 42, 0.97);
-      border-top: 1px solid var(--border);
-      padding: 10px 12px max(10px, env(safe-area-inset-bottom));
-      flex-shrink: 0;
-    }
-    .composer-wrap { max-width: 860px; margin: 0 auto; display: flex; gap: 8px; align-items: center; }
-    .composer-wrap input {
-      flex: 1; background: #0b1120; border: 1px solid var(--border);
-      color: var(--text); padding: 11px 13px; border-radius: 12px;
-      font-size: 16px; outline: none; min-width: 0;
-    }
-    .composer-wrap input:focus { border-color: var(--accent); }
-    .composer-btns { display: flex; gap: 7px; flex-shrink: 0; }
-    .status-bar { max-width: 860px; margin: 5px auto 0; font-size: 0.74rem; color: var(--muted); text-align: center; min-height: 15px; }
-
-    .status-dot { font-size: 0.71rem; padding: 4px 9px; border-radius: 999px; font-weight: 700; cursor: pointer; }
-    .status-dot.ok { background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.45); }
-    .status-dot.warn { background: rgba(245,158,11,0.16); color: #fde68a; border: 1px solid rgba(245,158,11,0.45); }
 
     .hidden { display: none !important; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .between { justify-content: space-between; }
+
+    /* ===== ONBOARDING ===== */
+    .ob-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      margin: auto 0;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+    .ob-dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 18px; }
+    .ob-dot { width: 26px; height: 6px; border-radius: 999px; background: var(--card-2); transition: 0.25s; }
+    .ob-dot.on { background: var(--accent); width: 38px; }
+    .ob-title { font-size: 1.35rem; font-weight: 800; text-align: center; margin-bottom: 6px; line-height: 1.3; }
+    .ob-sub { font-size: 0.9rem; color: var(--muted); text-align: center; margin-bottom: 18px; }
+    .ob-input {
+      width: 100%; background: #0b1120; border: 2px solid var(--border); color: var(--text);
+      padding: 14px 16px; border-radius: 14px; font-size: 16px; outline: none; margin-bottom: 14px; text-align: center;
+    }
+    .ob-input:focus { border-color: var(--accent); }
+    .choice-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .choice-btn {
+      width: 100%; text-align: left; padding: 14px 16px; border-radius: 14px;
+      background: #0b1120; border: 2px solid var(--border); color: var(--text);
+      cursor: pointer; transition: 0.15s;
+    }
+    .choice-btn strong { display: block; font-size: 1rem; margin-bottom: 2px; }
+    .choice-btn span { font-size: 0.82rem; color: var(--muted); }
+    .choice-btn.sel { border-color: var(--green); background: rgba(16, 185, 129, 0.14); }
+
+    /* ===== HOME / COURSE ===== */
+    .hero-card {
+      background: linear-gradient(145deg, #1e1b4b, #162036);
+      border: 1px solid #3730a3;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .hero-card h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 4px; }
+    .hero-card p { font-size: 0.88rem; color: #cbd5e1; margin-bottom: 14px; }
+    .meta-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .meta-pill { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(56,189,248,0.14); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+
+    .section-title { font-size: 0.92rem; color: var(--muted); font-weight: 700; margin: 4px 0 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    .day-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 15px 16px; margin-bottom: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer; transition: 0.15s;
+    }
+    .day-card:hover { border-color: var(--accent); }
+    .day-card.active { border-color: var(--green); background: rgba(16, 185, 129, 0.08); }
+    .day-card.done { border-color: rgba(16, 185, 129, 0.45); }
+    .day-num {
+      width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+      background: var(--card-2); display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.9rem; color: #93c5fd;
+    }
+    .day-card.done .day-num { background: rgba(16,185,129,0.22); color: #6ee7b7; }
+    .day-card.active .day-num { background: var(--green); color: #fff; }
+    .day-info { flex: 1; min-width: 0; }
+    .day-info strong { display: block; font-size: 0.98rem; margin-bottom: 2px; }
+    .day-info span { font-size: 0.8rem; color: var(--muted); }
+
+    /* ===== LESSON PLAYER (1 SENTENCE AT A TIME) ===== */
+    .prog-bar { width: 100%; height: 8px; background: #0b1120; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: 8px 0 16px; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent), var(--green)); width: 0%; transition: width 0.3s; }
+
+    .lesson-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      padding: 24px 18px; text-align: center; box-shadow: 0 16px 36px rgba(0,0,0,0.3);
+    }
+    .l-step { font-size: 0.78rem; color: var(--muted); font-weight: 700; margin-bottom: 8px; text-transform: uppercase; }
+    .l-en { font-size: 1.5rem; font-weight: 800; color: #f8fafc; line-height: 1.38; margin-bottom: 10px; }
+    .l-hi { font-size: 1.02rem; color: #6ee7b7; font-weight: 700; margin-bottom: 6px; }
+    .l-say { font-size: 0.9rem; color: #7dd3fc; background: #0b1120; display: inline-block; padding: 6px 12px; border-radius: 999px; margin-bottom: 18px; border: 1px solid var(--border); }
+
+    .l-btns-sub { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+    .l-btns-sub .btn { flex: 1; min-width: 92px; }
+
+    .fb-box {
+      margin-top: 16px; padding: 14px; border-radius: 14px; text-align: left;
+      background: #0b1120; border: 1px solid var(--border); font-size: 0.9rem;
+    }
+    .fb-box.good { border-color: var(--green); background: rgba(16,185,129,0.12); }
+    .fb-box.retry { border-color: var(--amber); background: rgba(245,158,11,0.1); }
+    .fb-box.listening { border-color: var(--red); background: rgba(239,68,68,0.12); text-align: center; }
+
+    .word-chip { display: inline-block; padding: 5px 9px; margin: 3px; border-radius: 8px; font-weight: 700; font-size: 0.94rem; cursor: pointer; }
+    .word-chip.ok { background: rgba(16,185,129,0.22); color: #6ee7b7; }
+    .word-chip.close { background: rgba(245,158,11,0.22); color: #fde68a; }
+    .word-chip.miss { background: rgba(239,68,68,0.22); color: #fca5a5; }
+
+    .fix-row { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    /* ===== ASK TUTOR ===== */
+    .ask-wrap { display: flex; flex-direction: column; gap: 11px; flex: 1; min-height: 0; }
+    .ask-log { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-bottom: 6px; }
+    .msg { max-width: 92%; display: flex; flex-direction: column; }
+    .msg.user { align-self: flex-end; }
+    .msg.tutor { align-self: flex-start; width: 100%; }
+    .bubble { padding: 12px 14px; border-radius: 16px; font-size: 0.93rem; line-height: 1.5; word-break: break-word; }
+    .msg.user .bubble { background: linear-gradient(135deg, var(--primary), #4338ca); border-bottom-right-radius: 4px; }
+    .msg.tutor .bubble { background: var(--card); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+    .mini-sen { background: #0b1120; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 11px; padding: 10px 12px; margin-top: 8px; }
+    .mini-sen .en { font-weight: 800; font-size: 1rem; margin-bottom: 2px; }
+    .mini-sen .hi { color: #6ee7b7; font-size: 0.85rem; }
+    .mini-sen .say { color: #7dd3fc; font-size: 0.8rem; margin-bottom: 7px; }
+    .ask-bar { display: flex; gap: 7px; padding-top: 8px; border-top: 1px solid var(--border); flex-shrink: 0; }
+    .ask-bar input { flex: 1; background: #0b1120; border: 1px solid var(--border); color: var(--text); padding: 11px 12px; border-radius: 12px; font-size: 16px; outline: none; min-width: 0; }
+
+    /* ===== BOTTOM NAV ===== */
+    nav.bnav {
+      background: rgba(15, 23, 42, 0.97);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 6px 10px max(8px, env(safe-area-inset-bottom));
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .bnav button {
+      background: transparent; border: none; color: var(--muted); font-weight: 700;
+      font-size: 0.86rem; padding: 9px; border-radius: 12px; cursor: pointer;
+    }
+    .bnav button.active { background: var(--card-2); color: #fff; border: 1px solid var(--border); }
+
+    /* ===== MODAL & TOAST ===== */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: flex; align-items: center; justify-content: center; padding: 12px; z-index: 1000; }
+    .modal { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px; width: 100%; max-width: 470px; max-height: 88dvh; overflow-y: auto; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: #cbd5e1; }
+    .field input, .field select { width: 100%; background: #0b1120; border: 1px solid var(--border); color: var(--text); padding: 10px 11px; border-radius: 10px; font-size: 16px; }
+    .field small { display: block; color: var(--muted); font-size: 0.75rem; margin-top: 3px; }
+    .diag-box { background: #0b1120; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 0.81rem; line-height: 1.65; }
+    .toast { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); background: #1e293b; border: 1px solid var(--green); color: #ecfdf5; padding: 9px 16px; border-radius: 999px; font-size: 0.83rem; font-weight: 600; box-shadow: 0 10px 24px rgba(0,0,0,0.45); z-index: 2000; max-width: 92vw; text-align: center; }
+    .toast.err { border-color: var(--red); color: #fecaca; }
     .spinner { display: inline-block; width: 13px; height: 13px; border: 2px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: flex; align-items: center; justify-content: center; padding: 12px; z-index: 1000; }
-    .modal { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 17px; width: 100%; max-width: 490px; max-height: 88dvh; overflow-y: auto; }
-    .field { margin-bottom: 11px; }
-    .field label { display: block; font-size: 0.81rem; font-weight: 600; margin-bottom: 4px; color: #cbd5e1; }
-    .field input, .field select { width: 100%; background: #0b1120; border: 1px solid var(--border); color: var(--text); padding: 10px 11px; border-radius: 9px; font-size: 16px; }
-    .field small { display: block; color: var(--muted); font-size: 0.74rem; margin-top: 3px; }
-    .row { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
-    .between { justify-content: space-between; }
-
-    .diag-box { background: #0b1120; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 0.81rem; line-height: 1.65; }
-
-    .toast {
-      position: fixed; top: 70px; left: 50%; transform: translateX(-50%);
-      background: #1e293b; border: 1px solid var(--green); color: #ecfdf5;
-      padding: 9px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.45); z-index: 2000; max-width: 92vw; text-align: center;
-    }
-    .toast.err { border-color: var(--red); color: #fecaca; }
-
-    /* MOBILE PHONE OPTIMIZATION */
-    @media (max-width: 580px) {
-      header { padding: max(8px, env(safe-area-inset-top)) 10px 8px; }
+    @media (max-width: 480px) {
       .brand p { display: none; }
-      .header-actions { width: 100%; justify-content: space-between; }
-      main { padding: 10px; gap: 10px; }
-      .bubble { padding: 11px 12px; font-size: 0.92rem; }
-      .p-en { font-size: 1.07rem; }
-      .p-actions .btn-sm { flex: 1 1 auto; min-height: 40px; }
-      .p-actions .act-repeat { flex: 1 1 100%; min-height: 42px; font-size: 0.88rem; }
-      .composer-wrap { flex-direction: column; align-items: stretch; gap: 7px; }
-      .composer-btns { width: 100%; }
-      .composer-btns .btn { flex: 1; min-height: 44px; font-size: 0.92rem; }
+      .l-en { font-size: 1.28rem; }
+      .ob-title { font-size: 1.2rem; }
     }
   </style>
 </head>
@@ -219,46 +246,106 @@
       <div class="avatar">👩‍🏫</div>
       <div>
         <h1>Meri English Tutor</h1>
-        <p>Main bolungi • Aap peeche bolo • Galti ho to wahi sikhaungi</p>
+        <p id="hdrSub">Step-by-step English seekhein</p>
       </div>
     </div>
-    <div class="header-actions">
+    <div class="h-actions">
       <div class="mode-switch">
-        <button class="mode-btn active" id="modeSpeakerBtn">🔊 Speaker</button>
-        <button class="mode-btn" id="modeEarphoneBtn">🎧 Earphone</button>
+        <button class="mode-btn active" id="modeSpeakerBtn">🔊</button>
+        <button class="mode-btn" id="modeEarphoneBtn">🎧</button>
       </div>
-      <div class="row" style="gap:5px;">
-        <span class="status-dot warn" id="apiPill">API Key</span>
-        <button class="btn btn-sec btn-sm" id="newChatBtn">+ Naya</button>
-        <button class="btn btn-sec btn-sm" id="settingsBtn">⚙️</button>
-      </div>
+      <button class="btn btn-sec btn-sm" id="settingsBtn">⚙️</button>
     </div>
   </header>
 
-  <main id="chatArea"></main>
+  <main>
+    <!-- VIEW 1: ONBOARDING (STIMULER STYLE) -->
+    <section id="view-onboarding" class="ob-card">
+      <div class="ob-dots" id="obDots"></div>
+      <div id="obBody"></div>
+    </section>
 
-  <footer>
-    <div class="composer-wrap">
-      <input type="text" id="userInput" placeholder="Koi bhi topic ya sawaal likho..." />
-      <div class="composer-btns">
-        <button class="btn btn-green" id="askMicBtn">🎤 Poocho</button>
-        <button class="btn" id="sendBtn">Bhejo</button>
+    <!-- VIEW 2: HOME / MY COURSE -->
+    <section id="view-home" class="hidden">
+      <div class="hero-card">
+        <h2 id="homeGreeting">Namaste!</h2>
+        <p id="homeSub">Aaj aapka next lesson ready hai.</p>
+        <div class="meta-pills" id="homePills"></div>
+        <button class="btn btn-green btn-lg" id="homeStartBtn">▶ Aaj ka Lesson Shuru Karo</button>
       </div>
-    </div>
-    <div class="status-bar" id="statusBar">Ready — koi topic pucho ya "▶ Suno &amp; Peeche Bolo" dabao!</div>
-  </footer>
+      <div class="row between">
+        <span class="section-title">Aapka Course</span>
+        <button class="btn btn-sec btn-sm" id="genMoreDayBtn">+ AI se Agla Day Banao</button>
+      </div>
+      <div id="daysList"></div>
+    </section>
+
+    <!-- VIEW 3: LESSON PLAYER (1 SENTENCE AT A TIME) -->
+    <section id="view-lesson" class="hidden">
+      <div class="row between">
+        <button class="btn btn-sec btn-sm" id="lessonBackBtn">← Course</button>
+        <span style="font-size:0.86rem; font-weight:700; color:#cbd5e1;" id="lessonTitle">Day 1</span>
+        <span style="font-size:0.82rem; color:var(--muted);" id="lessonCount">1 / 5</span>
+      </div>
+      <div class="prog-bar"><div class="prog-fill" id="lessonProg"></div></div>
+
+      <div class="lesson-card" id="lessonCard">
+        <div class="l-step" id="lStepLabel">Suno aur peeche bolo</div>
+        <div class="l-en" id="lEn">Hi! My name is Rahul.</div>
+        <div class="l-hi" id="lHi">Namaste! Mera naam Rahul hai.</div>
+        <div class="l-say" id="lSay">hai • mai neym iz rah-hool</div>
+
+        <button class="btn btn-green btn-lg" id="lRepeatBtn">▶ Suno &amp; Peeche Bolo</button>
+        <div class="l-btns-sub">
+          <button class="btn btn-sec btn-sm" id="lListenBtn">🔊 Suno</button>
+          <button class="btn btn-sec btn-sm" id="lSlowBtn">🐢 Dheere</button>
+          <button class="btn btn-amber btn-sm" id="lSpeakOnlyBtn">🎤 Sirf Bolo</button>
+          <button class="btn btn-red btn-sm hidden" id="lStopBtn">⏹ Roko</button>
+        </div>
+
+        <div class="fb-box hidden" id="lFeedback"></div>
+
+        <div class="row between" style="margin-top:16px;">
+          <button class="btn btn-sec btn-sm" id="lPrevBtn">← Peeche</button>
+          <button class="btn btn-sm" id="lNextBtn">Agla Sentence →</button>
+        </div>
+      </div>
+
+      <div class="lesson-card hidden" id="lessonDoneCard">
+        <div style="font-size:2.6rem; margin-bottom:8px;">🎉</div>
+        <h2 style="margin-bottom:6px;" id="doneTitle">Shabash! Day Complete!</h2>
+        <p style="color:var(--muted); margin-bottom:18px;" id="doneSub">Bahut achhi practice ki aapne!</p>
+        <button class="btn btn-green btn-lg" id="doneCourseBtn">Agla Day Dekho →</button>
+      </div>
+    </section>
+
+    <!-- VIEW 4: ASK ANY TOPIC -->
+    <section id="view-ask" class="hidden ask-wrap">
+      <div class="ask-log" id="askLog"></div>
+      <div class="ask-bar">
+        <input type="text" id="askInput" placeholder="Koi bhi topic ya sawaal pucho..." />
+        <button class="btn btn-green btn-sm" id="askMicBtn" style="min-height:44px;">🎤</button>
+        <button class="btn btn-sm" id="askSendBtn" style="min-height:44px;">Bhejo</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bnav hidden" id="bottomNav">
+    <button id="navCourse" class="active">📚 Mera Course</button>
+    <button id="navAsk">💬 Tutor se Poocho</button>
+  </nav>
 
   <!-- SETTINGS MODAL -->
   <div class="modal-backdrop hidden" id="settingsModal">
     <div class="modal">
       <div class="row between" style="margin-bottom:12px;">
-        <h2>⚙️ Tutor Settings</h2>
+        <h2>⚙️ Settings</h2>
         <button class="btn btn-sec btn-sm" id="closeSettingsBtn">Band Karo</button>
       </div>
       <div class="field">
         <label>Gemini API Key (Free: aistudio.google.com)</label>
         <input type="password" id="apiKeyInput" placeholder="AIza..." />
-        <small>Key sirf isi browser/device mein save rehti hai (PC aur Phone par alag-alag).</small>
+        <small>Key sirf isi browser mein save rehti hai (PC &amp; phone par alag).</small>
       </div>
       <div class="field">
         <label>AI Model (Auto-Fallback ON)</label>
@@ -270,38 +357,18 @@
             <option value="gemini-3.5-flash">gemini-3.5-flash</option>
             <option value="gemini-4-hydrogen">gemini-4-hydrogen</option>
           </select>
-          <button class="btn btn-sec btn-sm" id="loadModelsBtn">Load Models</button>
+          <button class="btn btn-sec btn-sm" id="loadModelsBtn">Load</button>
         </div>
         <small id="modelMsg">Busy hone par app khud doosre free model par switch hoga.</small>
       </div>
-      <div class="field">
-        <label>Tutor ki Voice</label>
-        <select id="voiceSelect"></select>
-      </div>
-      <div class="field">
-        <label>Bolne ki Speed: <span id="rateLbl">0.9x</span></label>
-        <input type="range" id="rateRange" min="0.65" max="1.2" step="0.05" value="0.9" style="width:100%;" />
-      </div>
-      <div class="field">
-        <label>Speaker Mode Echo Wait (bina earphone): <span id="gapLbl">1.3s</span></label>
-        <input type="range" id="gapRange" min="0.8" max="2.5" step="0.1" value="1.3" style="width:100%;" />
-      </div>
-      <div class="field">
-        <label style="display:flex; gap:8px; align-items:center; cursor:pointer;">
-          <input type="checkbox" id="autoSpeakInput" checked /> Har jawab apne-aap bolkar sunao
-        </label>
-      </div>
-      <div class="field">
-        <label style="display:flex; gap:8px; align-items:center; cursor:pointer;">
-          <input type="checkbox" id="beepInput" checked /> Mic ON hone se pehle "Ding!" beep bajao
-        </label>
-      </div>
+      <div class="field"><label>Tutor ki Voice</label><select id="voiceSelect"></select></div>
+      <div class="field"><label>Speed: <span id="rateLbl">0.9x</span></label><input type="range" id="rateRange" min="0.65" max="1.2" step="0.05" value="0.9" style="width:100%;" /></div>
+      <div class="field"><label>Speaker Echo Wait (bina earphone): <span id="gapLbl">1.3s</span></label><input type="range" id="gapRange" min="0.8" max="2.5" step="0.1" value="1.3" style="width:100%;" /></div>
+      <div class="field"><label style="display:flex; gap:8px; align-items:center;"><input type="checkbox" id="beepInput" checked /> Mic ON hone se pehle Ding beep bajao</label></div>
       <div class="row between" style="margin-top:12px;">
-        <button class="btn btn-sec btn-sm" id="selfTestBtn">✅ Sab Tools Check Karo</button>
-        <div class="row">
-          <button class="btn btn-sec btn-sm" id="testVoiceBtn">Voice Test</button>
-          <button class="btn btn-green" id="saveSettingsBtn">Save Karo</button>
-        </div>
+        <button class="btn btn-sec btn-sm" id="redoObBtn">🔄 Basics Badlo</button>
+        <button class="btn btn-sec btn-sm" id="selfTestBtn">✅ Self-Test</button>
+        <button class="btn btn-green btn-sm" id="saveSettingsBtn">Save Karo</button>
       </div>
       <div class="diag-box hidden" id="diagBox"></div>
     </div>
@@ -309,101 +376,117 @@
 
   <script>
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
     const STORE = {
       get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (_) { return d; } },
       set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
     };
-
-    const FALLBACK_MODELS = [
-      "gemini-3.5-flash-lite",
-      "gemini-3.1-flash-lite",
-      "gemini-3.8-flash",
-      "gemini-3.5-flash",
-      "gemini-4-hydrogen"
-    ];
-
-    const settings = Object.assign({
-      apiKey: "", model: "gemini-3.5-flash-lite", voiceName: "", rate: 0.9,
-      audioMode: "speaker", echoGapSec: 1.3, beepEnabled: true, autoSpeak: true,
-      cachedModels: []
-    }, STORE.get("sp_settings", {}));
-
-    const PHONETICS = {
-      comfortable: { say: "KUMF-tuh-buhl", tip: "'Com-for-table' mat bolo — beech ka 'or' silent hai." },
-      vegetable: { say: "VEJ-tuh-buhl", tip: "Sirf 3 syllables: VEJ-tuh-buhl." },
-      vegetables: { say: "VEJ-tuh-buhlz", tip: "'ge' chhota rakho: VEJ-tuh-buhlz." },
-      wednesday: { say: "WENZ-day", tip: "Pehla 'd' silent hai!" },
-      february: { say: "FEB-yoo-eh-ree", tip: "Pehla 'r' bahut halka hota hai." },
-      pronunciation: { say: "pruh-NUN-see-AY-shuhn", tip: "'noun' nahi, 'NUN' bolo!" },
-      definitely: { say: "DEF-uh-nit-lee", tip: "'De-fi-nate-ly' nahi — beech mein 'ni' tez." },
-      actually: { say: "AK-choo-uh-lee", tip: "'t' ko 'ch' jaisa soft bolo." },
-      specifically: { say: "spuh-SIF-ik-lee", tip: "Aage 'i' mat jodo ('is-pe' nahi!)." },
-      opportunity: { say: "op-er-TOO-nuh-tee", tip: "'TOO' par halka stress do." },
-      schedule: { say: "SKEJ-ool", tip: "US: SKEJ-ool, UK: SHED-yool." },
-      colleague: { say: "KOL-eeg", tip: "Aakhir ka 'ue' silent hai." },
-      receipt: { say: "ri-SEET", tip: "'p' bilkul silent hai!" },
-      debt: { say: "DET", tip: "'b' silent hai." },
-      doubt: { say: "DOWT", tip: "'b' silent hai." },
-      honest: { say: "ON-ist", tip: "'h' silent hai." },
-      hour: { say: "OW-er", tip: "'h' silent hai." },
-      listen: { say: "LIS-uhn", tip: "'t' silent hai." },
-      answer: { say: "AN-ser", tip: "'w' silent hai." },
-      breakfast: { say: "BREK-fust", tip: "'Break-fast' nahi — BREK-fust." },
-      restaurant: { say: "RES-tront", tip: "Beech ka 'au' chhota rakho." },
-      chocolate: { say: "CHOK-lit", tip: "Sirf 2 syllables: CHOK-lit." },
-      women: { say: "WIM-in", tip: "Plural women = WIM-in." },
-      woman: { say: "WOO-mun", tip: "Singular woman = WOO-mun." },
-      clothes: { say: "KLOHZ", tip: "Almost KLOHZ bolo." },
-      very: { say: "VEH-ree", tip: "Daant niche ke honth par ('wery' nahi)." },
-      water: { say: "WAW-ter", tip: "Honth gol karke 'W' bolo." },
-      work: { say: "WERK", tip: "Honth gol karke 'W' bolo." },
-      think: { say: "THINK", tip: "Jeebh daanton ke beech ('tink' nahi)." },
-      thank: { say: "THANK", tip: "Soft 'TH' ('tank' nahi)." },
-      three: { say: "THREE", tip: "Soft 'TH' ('tree' nahi)." },
-      this: { say: "THIS", tip: "Voice ke saath 'TH' ('dis' nahi)." },
-      please: { say: "PLEEZ", tip: "Aakhir mein soft 'z' sound." },
-      really: { say: "REE-lee", tip: "'REE' ko thoda lamba rakho." },
-      repeat: { say: "ri-PEET", tip: "'PEET' par zor do." },
-      slowly: { say: "SLOH-lee", tip: "Aage 'i' mat jodo." },
-      appreciate: { say: "uh-PREE-shee-ayt", tip: "'ci' ko 'shee' bolo." },
-      patience: { say: "PAY-shuhns", tip: "'ti' ko 'sh' bolo." },
-      fluent: { say: "FLOO-uhnt", tip: "'FLOO' par stress do." },
-      english: { say: "ING-lish", tip: "'EN' nahi, 'ING-lish' bolo." }
-    };
-
-    const CONTRACTIONS = {
-      "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is", "it's": "it is",
-      "we're": "we are", "they're": "they are", "that's": "that is", "what's": "what is",
-      "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "cannot",
-      "won't": "will not", "isn't": "is not", "aren't": "are not", "wasn't": "was not",
-      "i'll": "i will", "you'll": "you will", "we'll": "we will", "i've": "i have",
-      "you've": "you have", "let's": "let us", "i'd": "i would", "wanna": "want to", "gonna": "going to"
-    };
-
-    const DIGIT_WORDS = {
-      "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five",
-      "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten", "12": "twelve", "20": "twenty"
-    };
-
-    const chatArea = document.getElementById("chatArea");
-    const userInput = document.getElementById("userInput");
-    const askMicBtn = document.getElementById("askMicBtn");
-    const sendBtn = document.getElementById("sendBtn");
-    const statusBar = document.getElementById("statusBar");
-
     const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     function toast(msg, isErr = false) {
       const el = document.createElement("div"); el.className = "toast" + (isErr ? " err" : ""); el.textContent = msg;
-      document.body.appendChild(el); setTimeout(() => el.remove(), 3000);
+      document.body.appendChild(el); setTimeout(() => el.remove(), 2900);
     }
 
+    const FALLBACK_MODELS = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash", "gemini-3.5-flash", "gemini-4-hydrogen"];
+    // Keep same sp_settings key so existing API key stays saved!
+    const settings = Object.assign({
+      apiKey: "", model: "gemini-3.5-flash-lite", voiceName: "", rate: 0.9,
+      audioMode: "speaker", echoGapSec: 1.3, beepEnabled: true, cachedModels: []
+    }, STORE.get("sp_settings", {}));
+
+    let profile = STORE.get("sp_profile", null);
+
+    // ======== OFFLINE PHONETIC HELP & STARTER COURSES ========
+    const PHONETICS = {
+      comfortable: { say: "KUMF-tuh-buhl", tip: "Beech ka 'or' silent rakho." },
+      vegetable: { say: "VEJ-tuh-buhl", tip: "Sirf 3 syllables: VEJ-tuh-buhl." },
+      vegetables: { say: "VEJ-tuh-buhlz", tip: "'ge' chhota rakho." },
+      wednesday: { say: "WENZ-day", tip: "Pehla 'd' silent hai." },
+      pronunciation: { say: "pruh-NUN-see-AY-shuhn", tip: "'noun' nahi 'NUN' bolo." },
+      definitely: { say: "DEF-uh-nit-lee", tip: "Beech mein 'ni' tez." },
+      actually: { say: "AK-choo-uh-lee", tip: "'t' ko 'ch' jaisa soft." },
+      specifically: { say: "spuh-SIF-ik-lee", tip: "Aage 'i' mat jodo." },
+      opportunity: { say: "op-er-TOO-nuh-tee", tip: "'TOO' par stress do." },
+      schedule: { say: "SKEJ-ool", tip: "US: SKEJ-ool, UK: SHED-yool." },
+      colleague: { say: "KOL-eeg", tip: "Aakhir ka 'ue' silent." },
+      receipt: { say: "ri-SEET", tip: "'p' silent hai." },
+      honest: { say: "ON-ist", tip: "'h' silent hai." },
+      breakfast: { say: "BREK-fust", tip: "'Break-fast' nahi BREK-fust." },
+      restaurant: { say: "RES-tront", tip: "Beech ka 'au' chhota." },
+      very: { say: "VEH-ree", tip: "Upar ke daant niche honth par." },
+      water: { say: "WAW-ter", tip: "Honth gol karke 'W'." },
+      work: { say: "WERK", tip: "Honth gol karke 'W'." },
+      think: { say: "THINK", tip: "Jeebh daanton ke beech ('tink' nahi)." },
+      thank: { say: "THANK", tip: "Soft 'TH' ('tank' nahi)." },
+      please: { say: "PLEEZ", tip: "Aakhir mein soft 'z'." },
+      really: { say: "REE-lee", tip: "'REE' ko thoda lamba rakho." },
+      slowly: { say: "SLOH-lee", tip: "Aage 'i' mat jodo." },
+      repeat: { say: "ri-PEET", tip: "'PEET' par zor do." },
+      fluent: { say: "FLOO-uhnt", tip: "'FLOO' par stress." },
+      english: { say: "ING-lish", tip: "'ING-lish' bolo." }
+    };
+
+    const CONTRACTIONS = { "i'm": "i am", "you're": "you are", "he's": "he is", "she's": "she is", "it's": "it is", "we're": "we are", "they're": "they are", "that's": "that is", "what's": "what is", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "cannot", "won't": "will not", "i'll": "i will", "you'll": "you will", "i've": "i have", "let's": "let us", "wanna": "want to", "gonna": "going to" };
+    const DIGIT_WORDS = { "0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten", "12": "twelve" };
+
+    function buildStarterCourse(p) {
+      const name = p.name || "Friend";
+      const day1 = {
+        day: 1, title: "Apna Introduction", desc: "Apna naam, shahar aur basic greeting bolna",
+        sentences: [
+          { en: `Hi! My name is ${name}.`, hi: `Namaste! Mera naam ${name} hai.`, say: `hai • mai neym iz ${name}` },
+          { en: "Nice to meet you today.", hi: "Aaj aapse milkar achha laga.", say: "nais too meet yoo tuh-DAY" },
+          { en: "I am from India.", hi: "Main India se hoon.", say: "ai am from IN-dee-uh" },
+          { en: "I want to speak fluent English.", hi: "Main saaf English bolna chahti/chahta hoon.", say: "ai wont too speek FLOO-uhnt ING-lish" },
+          { en: "Please speak a little slowly.", hi: "Kripya thoda dheere boliye.", say: "pleez speek uh LIT-uhl SLOH-lee" }
+        ]
+      };
+      const goalDays = p.goal === "office" ? [
+        { day: 2, title: "Office Basic Baat-cheet", desc: "Colleagues & manager se polite baat", sentences: [
+          { en: "Good morning! How is your day going?", hi: "Good morning! Aapka din kaisa ja raha hai?", say: "good MOR-ning • how iz yor day GOH-ing" },
+          { en: "Please give me five minutes.", hi: "Kripya mujhe paanch minute dein.", say: "pleez giv mee faiv MIN-its" },
+          { en: "Let me check my schedule.", hi: "Mujhe apna schedule check karne do.", say: "let mee chek mai SKEJ-ool" },
+          { en: "I will get back to you soon.", hi: "Main jaldi reply dunga/dungi.", say: "ai wil get bak too yoo soon" }
+        ]},
+        { day: 3, title: "Interview Answers", desc: "Strength & confidence dikhana", sentences: [
+          { en: "Thank you for this opportunity.", hi: "Is mauke ke liye dhanyawad.", say: "THANK yoo for THIS op-er-TOO-nuh-tee" },
+          { en: "I am a quick learner.", hi: "Main jaldi seekh leta/leti hoon.", say: "ai am uh kwik LER-ner" },
+          { en: "I stay calm under pressure.", hi: "Main pressure mein shaant rehta/rehti hoon.", say: "ai stay kahm UN-der PRESH-er" },
+          { en: "Could you please repeat the question?", hi: "Kya aap sawaal dobara bol sakte hain?", say: "kood yoo pleez ri-PEET thuh KWES-chuhn" }
+        ]}
+      ] : p.goal === "travel" ? [
+        { day: 2, title: "Airport & Travel", desc: "Check-in & raasta poochna", sentences: [
+          { en: "Where is the boarding gate?", hi: "Boarding gate kahan hai?", say: "wair iz thuh BOR-ding geyt" },
+          { en: "I have a window seat.", hi: "Meri window seat hai.", say: "ai hav uh WIN-doh seet" },
+          { en: "How long will the flight take?", hi: "Flight mein kitna time lagega?", say: "how long wil thuh flait teyk" },
+          { en: "Could you help me with my bag?", hi: "Kya aap mere bag mein madad kar sakte hain?", say: "kood yoo help mee WITH mai bag" }
+        ]},
+        { day: 3, title: "Hotel & Restaurant", desc: "Order dena aur bill maangna", sentences: [
+          { en: "I would like a table for two.", hi: "Mujhe 2 logon ki table chahiye.", say: "ai wood laik uh TEY-buhl for too" },
+          { en: "Can I see the menu, please?", hi: "Kya main menu dekh sakti/sakta hoon?", say: "kan ai see thuh MEN-yoo pleez" },
+          { en: "Could you bring some water?", hi: "Kya aap thoda paani laa sakte hain?", say: "kood yoo bring sum WAW-ter" },
+          { en: "Please bring the bill.", hi: "Kripya bill le aaiye.", say: "pleez bring thuh bil" }
+        ]}
+      ] : [
+        { day: 2, title: "Roz ki Baat-cheet", desc: "Subah se shaam tak ke sentences", sentences: [
+          { en: "How are you doing today?", hi: "Aaj aap kaise hain?", say: "how ar yoo DOO-ing tuh-DAY" },
+          { en: "I usually wake up at seven.", hi: "Main aamtaur par 7 baje uthta/uthti hoon.", say: "ai YOO-zhoo-uh-lee weyk up at SEV-uhn" },
+          { en: "What did you eat for breakfast?", hi: "Nashte mein kya khaya?", say: "wut did yoo eet for BREK-fust" },
+          { en: "Let us catch up this Wednesday.", hi: "Chalo is Budhwaar milte hain.", say: "let us kach up THIS WENZ-day" }
+        ]},
+        { day: 3, title: "Polite & Smart English", desc: "Shishtachar se baat karna", sentences: [
+          { en: "Excuse me, can you help me?", hi: "Maaf kijiye, kya aap madad kar sakte hain?", say: "ik-SKYOOZ mee, kan yoo help mee" },
+          { en: "Thank you so much for your help.", hi: "Madad ke liye bahut shukriya.", say: "THANK yoo soh much for yor help" },
+          { en: "I am sorry for the delay.", hi: "Der ke liye maafi chahta/chahti hoon.", say: "ai am SOR-ee for thuh di-LEY" },
+          { en: "I really appreciate your patience.", hi: "Main aapke sabr ki qadr karta/karti hoon.", say: "ai REE-lee uh-PREE-shee-ayt yor PAY-shuhns" }
+        ]}
+      ];
+      return [day1, ...goalDays];
+    }
+
+    // ======== AUDIO & CHIME ========
     let audioCtx = null;
     function ensureCtx() {
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === "suspended") audioCtx.resume();
-      } catch (_) {}
+      try { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === "suspended") audioCtx.resume(); } catch (_) {}
     }
     function playBeep(type = "start") {
       if (!settings.beepEnabled) return;
@@ -428,26 +511,20 @@
       document.getElementById("modeSpeakerBtn").classList.toggle("active", sp);
       document.getElementById("modeEarphoneBtn").classList.toggle("active", !sp);
     }
-    document.getElementById("modeSpeakerBtn").onclick = () => { ensureCtx(); settings.audioMode = "speaker"; STORE.set("sp_settings", settings); applyModeUI(); toast("🔊 Speaker Mode ON"); };
-    document.getElementById("modeEarphoneBtn").onclick = () => { ensureCtx(); settings.audioMode = "earphone"; STORE.set("sp_settings", settings); applyModeUI(); toast("🎧 Earphone Mode ON"); };
+    document.getElementById("modeSpeakerBtn").onclick = () => { ensureCtx(); settings.audioMode = "speaker"; STORE.set("sp_settings", settings); applyModeUI(); toast("🔊 Speaker Mode (Beep + Echo Wait)"); };
+    document.getElementById("modeEarphoneBtn").onclick = () => { ensureCtx(); settings.audioMode = "earphone"; STORE.set("sp_settings", settings); applyModeUI(); toast("🎧 Earphone Mode (Fast)"); };
     applyModeUI();
 
     async function waitEcho(onTick) {
       let g = 0;
-      while (("speechSynthesis" in window) && (window.speechSynthesis.speaking || window.speechSynthesis.pending) && g < 45) {
-        await new Promise(r => setTimeout(r, 80)); g++;
-      }
-      const isSpeaker = settings.audioMode !== "earphone";
-      let left = isSpeaker ? Math.round((parseFloat(settings.echoGapSec) || 1.3) * 1000) : 320;
+      while (("speechSynthesis" in window) && (window.speechSynthesis.speaking || window.speechSynthesis.pending) && g < 45) { await new Promise(r => setTimeout(r, 80)); g++; }
+      const isSp = settings.audioMode !== "earphone";
+      let left = isSp ? Math.round((parseFloat(settings.echoGapSec) || 1.3) * 1000) : 320;
       while (left > 0) {
-        if (isSpeaker && onTick) onTick((left / 1000).toFixed(1));
-        const step = Math.min(200, left);
-        await new Promise(r => setTimeout(r, step)); left -= step;
+        if (isSp && onTick) onTick((left / 1000).toFixed(1));
+        const st = Math.min(200, left); await new Promise(r => setTimeout(r, st)); left -= st;
       }
-      if (isSpeaker && settings.beepEnabled) {
-        playBeep("start");
-        await new Promise(r => setTimeout(r, 220));
-      }
+      if (isSp && settings.beepEnabled) { playBeep("start"); await new Promise(r => setTimeout(r, 220)); }
     }
 
     let voices = [];
@@ -456,95 +533,55 @@
       voices = window.speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
       if (!voices.length) voices = window.speechSynthesis.getVoices();
       const sel = document.getElementById("voiceSelect");
-      sel.innerHTML = `<option value="">Default English Voice</option>` +
-        voices.map(v => `<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("");
+      sel.innerHTML = `<option value="">Default English Voice</option>` + voices.map(v => `<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join("");
       sel.value = settings.voiceName || "";
     }
     if ("speechSynthesis" in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
 
-    async function speak(text, customRate) {
+    async function speak(text, rate) {
       if (!("speechSynthesis" in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-      } catch (_) {}
+      try { window.speechSynthesis.cancel(); if (window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch (_) {}
       await new Promise(r => setTimeout(r, 60));
       const clean = String(text || "").replace(/[*_`#>-]+/g, " ").replace(/\s+/g, " ").trim();
       if (!clean) return;
       await new Promise(resolve => {
         const u = new SpeechSynthesisUtterance(clean);
         u.lang = "en-IN";
-        if (settings.voiceName) {
-          const f = voices.find(v => v.name === settings.voiceName);
-          if (f) { u.voice = f; u.lang = f.lang; }
-        } else {
-          const enUs = voices.find(v => /en-US|en-IN|en-GB/i.test(v.lang));
-          if (enUs) { u.voice = enUs; u.lang = enUs.lang; }
-        }
-        u.rate = customRate || parseFloat(settings.rate) || 0.9;
-        let done = false;
-        const end = () => { if (!done) { done = true; resolve(); } };
+        if (settings.voiceName) { const f = voices.find(v => v.name === settings.voiceName); if (f) { u.voice = f; u.lang = f.lang; } }
+        else { const v = voices.find(x => /en-US|en-IN|en-GB/i.test(x.lang)); if (v) { u.voice = v; u.lang = v.lang; } }
+        u.rate = rate || parseFloat(settings.rate) || 0.9;
+        let done = false; const end = () => { if (!done) { done = true; resolve(); } };
         u.onend = end; u.onerror = end;
         try { window.speechSynthesis.speak(u); } catch (_) { end(); }
         setTimeout(end, Math.max(4000, clean.length * 125));
       });
     }
 
+    // ======== GEMINI API WITH AUTO-FALLBACK ========
     let activeModel = settings.model;
-    function updatePill(m) {
-      const p = document.getElementById("apiPill");
-      if (settings.apiKey) {
-        p.textContent = "✓ AI Ready";
-        p.title = "Active: " + (m || activeModel);
-        p.className = "status-dot ok";
-      } else {
-        p.textContent = "Add Key";
-        p.className = "status-dot warn";
-      }
-    }
-    updatePill();
-
-    async function askGemini(systemText, contents, temp = 0.6, wantJson = false) {
+    async function askGemini(sys, contents, temp = 0.6, wantJson = false) {
       if (!settings.apiKey) throw new Error("API_KEY_MISSING");
       const list = [...new Set([settings.model, ...FALLBACK_MODELS, ...(settings.cachedModels || [])].filter(Boolean))];
       let lastErr = "";
       for (let i = 0; i < list.length; i++) {
         const model = list[i];
-        const genCfg = { temperature: temp };
-        if (wantJson) genCfg.responseMimeType = "application/json";
+        const cfg = { temperature: temp }; if (wantJson) cfg.responseMimeType = "application/json";
         try {
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(settings.apiKey)}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ system_instruction: { parts: [{ text: systemText }] }, contents, generationConfig: genCfg })
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ system_instruction: { parts: [{ text: sys }] }, contents, generationConfig: cfg })
           });
           const data = await res.json().catch(() => ({}));
           if (res.ok) {
-            const text = (data?.candidates?.[0]?.content?.parts || [])
-              .filter(p => !p.thought && typeof p.text === "string")
-              .map(p => p.text).join("").trim();
-            if (text) {
-              if (model !== activeModel) { activeModel = model; if (i > 0) toast(`⚡ Switched to ${model}`); }
-              updatePill(model);
-              return text;
-            }
-            lastErr = `Empty reply from ${model}`;
+            const text = (data?.candidates?.[0]?.content?.parts || []).filter(p => !p.thought && typeof p.text === "string").map(p => p.text).join("").trim();
+            if (text) { if (model !== activeModel) { activeModel = model; if (i > 0) toast(`⚡ Switched to ${model}`); } return text; }
             continue;
           }
-          const msg = data?.error?.message || `HTTP ${res.status}`;
-          lastErr = msg;
-          if (res.status === 401 || /api key not valid|invalid api key|API_KEY_INVALID/i.test(msg)) {
-            throw new Error("API key galat hai — ⚙️ Settings mein check karein.");
-          }
-          if (!([400, 404, 429, 500, 502, 503, 504].includes(res.status) || /high demand|overloaded|quota|rate|not found|unavailable/i.test(msg))) {
-            throw new Error(msg);
-          }
-        } catch (err) {
-          if (/API key galat/i.test(err.message)) throw err;
-          lastErr = err.message;
-        }
+          const msg = data?.error?.message || `HTTP ${res.status}`; lastErr = msg;
+          if (res.status === 401 || /api key not valid|invalid api key|API_KEY_INVALID/i.test(msg)) throw new Error("API key galat hai — ⚙️ Settings mein check karein.");
+        } catch (e) { if (/API key galat/i.test(e.message)) throw e; lastErr = e.message; }
       }
-      throw new Error("Abhi sabhi free AI models busy hain. 1 minute baad try karein. (" + lastErr + ")");
+      throw new Error("Abhi AI busy hai — 1 min baad try karein. (" + lastErr + ")");
     }
 
     function parseJsonSafe(raw) {
@@ -556,17 +593,13 @@
       }
     }
 
-    function normalizeTokens(str) {
+    // ======== PRONUNCIATION CHECKER ========
+    function normTok(str) {
       const raw = String(str || "").toLowerCase().replace(/[’`]/g, "'").match(/[a-z0-9']+/g) || [];
       const out = [];
-      for (const tok of raw) {
-        if (CONTRACTIONS[tok]) out.push(...CONTRACTIONS[tok].split(" "));
-        else if (DIGIT_WORDS[tok]) out.push(DIGIT_WORDS[tok]);
-        else out.push(tok.replace(/'/g, ""));
-      }
+      for (const t of raw) { if (CONTRACTIONS[t]) out.push(...CONTRACTIONS[t].split(" ")); else if (DIGIT_WORDS[t]) out.push(DIGIT_WORDS[t]); else out.push(t.replace(/'/g, "")); }
       return out.filter(Boolean);
     }
-
     function lev(a, b) {
       const m = a.length, n = b.length, dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
       for (let i = 0; i <= m; i++) dp[i][0] = i; for (let j = 0; j <= n; j++) dp[0][j] = j;
@@ -576,374 +609,390 @@
     const sim = (a, b) => a === b ? 1 : 1 - lev(a, b) / Math.max(a.length, b.length, 1);
 
     function checkWords(target, heard) {
-      const rawT = target.trim().split(/\s+/).filter(Boolean);
-      const hN = normalizeTokens(heard);
-      const displayGroups = rawT.map(w => normalizeTokens(w));
-      const flatTarget = [], flatOwner = [];
-      displayGroups.forEach((grp, idx) => grp.forEach(tok => { flatTarget.push(tok); flatOwner.push(idx); }));
-      const m = flatTarget.length, n = hN.length;
-      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
-      for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--) {
-        const s = sim(flatTarget[i], hN[j]);
-        dp[i][j] = s >= 0.65 ? s + dp[i + 1][j + 1] : Math.max(dp[i + 1][j], dp[i][j + 1]);
-      }
-      const tokenStatus = Array(m).fill("miss"), tokenHeard = Array(m).fill("");
+      const rawT = target.trim().split(/\s+/).filter(Boolean), hN = normTok(heard);
+      const flatT = [], owner = [];
+      rawT.forEach((w, idx) => normTok(w).forEach(t => { flatT.push(t); owner.push(idx); }));
+      const m = flatT.length, n = hN.length, dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+      for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--) { const s = sim(flatT[i], hN[j]); dp[i][j] = s >= 0.65 ? s + dp[i + 1][j + 1] : Math.max(dp[i + 1][j], dp[i][j + 1]); }
+      const ts = Array(m).fill("miss"), th = Array(m).fill("");
       let i = 0, j = 0;
       while (i < m) {
-        if (j < n && sim(flatTarget[i], hN[j]) >= 0.65 && dp[i][j] >= Math.max(dp[i + 1][j], dp[i][j + 1])) {
-          const s = sim(flatTarget[i], hN[j]);
-          tokenStatus[i] = s === 1 ? "ok" : "close"; tokenHeard[i] = hN[j]; i++; j++;
-        } else if (j < n && dp[i][j + 1] > dp[i + 1][j]) j++;
-        else i++;
+        if (j < n && sim(flatT[i], hN[j]) >= 0.65 && dp[i][j] >= Math.max(dp[i + 1][j], dp[i][j + 1])) { const s = sim(flatT[i], hN[j]); ts[i] = s === 1 ? "ok" : "close"; th[i] = hN[j]; i++; j++; }
+        else if (j < n && dp[i][j + 1] > dp[i + 1][j]) j++; else i++;
       }
-      const out = rawT.map((word, idx) => {
-        const idxs = []; flatOwner.forEach((ow, k) => { if (ow === idx) idxs.push(k); });
-        let status = "ok", heardW = "";
-        for (const k of idxs) {
-          if (tokenStatus[k] === "miss") { status = "miss"; break; }
-          if (tokenStatus[k] === "close") { status = "close"; heardW = tokenHeard[k]; }
-        }
-        return { target: word, clean: word.toLowerCase().replace(/[^a-z0-9']/g, ""), status, heard: heardW };
+      const out = rawT.map((w, idx) => {
+        let st = "ok", hw = "";
+        owner.forEach((o, k) => { if (o === idx) { if (ts[k] === "miss") st = "miss"; else if (ts[k] === "close" && st !== "miss") { st = "close"; hw = th[k]; } } });
+        return { target: w, clean: w.toLowerCase().replace(/[^a-z0-9']/g, ""), status: st, heard: hw };
       });
       const ok = out.filter(x => x.status === "ok").length, close = out.filter(x => x.status === "close").length;
       return { out, acc: out.length ? Math.round(((ok + close * 0.65) / out.length) * 100) : 0 };
     }
 
-    let activeRec = null, askMicActive = false;
-    function stopActiveRec() { if (activeRec) { try { activeRec.stop(); } catch (_) {} } }
-
-    function listenOnce(lang, onInterim) {
+    let activeRec = null;
+    function stopRec() { if (activeRec) { try { activeRec.stop(); } catch (_) {} } }
+    function listenOnce(onInterim) {
       return new Promise(resolve => {
-        if (!SpeechRecognition) { toast("Chrome browser mein kholein (mic ke liye)!", true); return resolve({ heard: "", blocked: true }); }
+        if (!SpeechRecognition) { toast("Voice ke liye Chrome use karein!", true); return resolve({ heard: "", blocked: true }); }
         window.speechSynthesis && window.speechSynthesis.cancel();
         if (activeRec) { try { activeRec.abort(); } catch (_) {} activeRec = null; }
         let heard = "", done = false, blocked = false;
-        const rec = new SpeechRecognition();
-        activeRec = rec;
-        rec.lang = lang || "en-IN";
-        rec.continuous = false;
-        rec.interimResults = true;
-        rec.onresult = e => {
-          let txt = "";
-          for (let i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript + " ";
-          heard = txt.trim();
-          onInterim && onInterim(heard);
-        };
-        rec.onerror = e => {
-          if (e.error === "not-allowed" || e.error === "service-not-allowed") { blocked = true; toast("Chrome mein Mic permission allow karein!", true); }
-          if (!done) { done = true; activeRec = null; resolve({ heard, blocked }); }
-        };
+        const rec = new SpeechRecognition(); activeRec = rec;
+        rec.lang = "en-IN"; rec.continuous = false; rec.interimResults = true;
+        rec.onresult = e => { let t = ""; for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript + " "; heard = t.trim(); onInterim && onInterim(heard); };
+        rec.onerror = e => { if (e.error === "not-allowed" || e.error === "service-not-allowed") { blocked = true; toast("Mic permission allow karein!", true); } if (!done) { done = true; activeRec = null; resolve({ heard, blocked }); } };
         rec.onend = () => { if (!done) { done = true; activeRec = null; resolve({ heard, blocked }); } };
         try { rec.start(); } catch (_) { blocked = true; resolve({ heard: "", blocked: true }); }
       });
     }
 
-    function buildPracticeCard(item) {
-      const card = document.createElement("div");
-      card.className = "practice-card";
-      card.innerHTML = `
-        <div class="p-en">${esc(item.en)}</div>
-        ${item.hi ? `<div class="p-hi">Hindi: ${esc(item.hi)}</div>` : ""}
-        ${item.say ? `<div class="p-say">Kaise bolein: <strong>${esc(item.say)}</strong></div>` : ""}
-        <div class="p-actions">
-          <button class="btn btn-green btn-sm act-repeat">▶ Suno &amp; Peeche Bolo</button>
-          <button class="btn btn-sec btn-sm act-listen">🔊 Suno</button>
-          <button class="btn btn-sec btn-sm act-slow">🐢 Dheere</button>
-          <button class="btn btn-amber btn-sm act-speak">🎤 Sirf Bolo</button>
-          <button class="btn btn-red btn-sm act-stop hidden">⏹ Roko</button>
-        </div>
-        <div class="p-feedback hidden"></div>
-      `;
+    // ======== VIEW SWITCHING ========
+    function showView(id) {
+      stopRec(); window.speechSynthesis && window.speechSynthesis.cancel();
+      ["view-onboarding", "view-home", "view-lesson", "view-ask"].forEach(v => document.getElementById(v).classList.toggle("hidden", v !== id));
+      document.getElementById("bottomNav").classList.toggle("hidden", id === "view-onboarding" || id === "view-lesson");
+      document.getElementById("navCourse").classList.toggle("active", id === "view-home");
+      document.getElementById("navAsk").classList.toggle("active", id === "view-ask");
+    }
+    document.getElementById("navCourse").onclick = () => { renderHome(); showView("view-home"); };
+    document.getElementById("navAsk").onclick = () => { ensureAskWelcome(); showView("view-ask"); };
 
-      const fb = card.querySelector(".p-feedback");
-      const repeatBtn = card.querySelector(".act-repeat");
-      const speakBtn = card.querySelector(".act-speak");
-      const stopBtn = card.querySelector(".act-stop");
+    // ======== STEP 1: ONBOARDING WIZARD ========
+    let obStep = 0, obDraft = { name: "", level: "beginner", goal: "daily", mins: 10 };
+    const OB_LEVELS = [
+      { id: "zero", t: "Bilkul Zero (Shuruvaat se)", d: "Mujhe bilkul basic se sikhana hai" },
+      { id: "beginner", t: "Thodi-bahut aati hai", d: "Samajh aati hai par bolne mein hesitation hai" },
+      { id: "medium", t: "Medium level", d: "Ab fluent aur confident bolna hai" }
+    ];
+    const OB_GOALS = [
+      { id: "daily", t: "Daily Life & Confidence", d: "Roz ghar, dost aur bazaar mein English" },
+      { id: "office", t: "Job Interview & Office", d: "Interview, meetings aur office communication" },
+      { id: "travel", t: "Travel, Abroad & IELTS", d: "Airport, hotel, restaurant aur exam prep" }
+    ];
+    const OB_MINS = [
+      { id: 5, t: "5 min / din", d: "Chhota aur aasaan rozana target" },
+      { id: 10, t: "10 min / din", d: "Best speed se seekhne ke liye" },
+      { id: 15, t: "15 min / din", d: "Jaldi fluent banne ke liye" }
+    ];
 
-      card.querySelector(".act-listen").onclick = () => { ensureCtx(); speak(item.en, parseFloat(settings.rate) || 0.9); };
-      card.querySelector(".act-slow").onclick = () => { ensureCtx(); speak(item.en, 0.62); };
-      stopBtn.onclick = () => { stopActiveRec(); window.speechSynthesis && window.speechSynthesis.cancel(); };
+    function renderOnboarding() {
+      showView("view-onboarding");
+      document.getElementById("obDots").innerHTML = [0, 1, 2, 3].map(i => `<div class="ob-dot ${i <= obStep ? "on" : ""}"></div>`).join("");
+      const body = document.getElementById("obBody");
+      if (obStep === 0) {
+        body.innerHTML = `
+          <div class="ob-title">Namaste! Aapka naam kya hai?</div>
+          <div class="ob-sub">Pehle mujhe aapke baare mein 4 chhoti baatein batao — phir main aapko shuruvaat se bolna sikhaungi!</div>
+          <input class="ob-input" id="obNameInp" type="text" placeholder="Apna naam likhein..." value="${esc(obDraft.name)}" />
+          <button class="btn btn-green btn-lg" id="obNextBtn">Aage Badho →</button>`;
+        const inp = document.getElementById("obNameInp");
+        const go = () => { obDraft.name = inp.value.trim() || "Dost"; obStep = 1; renderOnboarding(); };
+        document.getElementById("obNextBtn").onclick = go;
+        inp.onkeydown = e => { if (e.key === "Enter") go(); };
+      } else if (obStep === 1) {
+        body.innerHTML = `<div class="ob-title">${esc(obDraft.name)}, abhi aapki English kaisi hai?</div><div class="ob-sub">Iske hisaab se main aapke lessons set karungi.</div>
+          <div class="choice-list">${OB_LEVELS.map(x => `<button class="choice-btn ${obDraft.level === x.id ? "sel" : ""}" data-id="${x.id}"><strong>${x.t}</strong><span>${x.d}</span></button>`).join("")}</div>
+          <div class="row between"><button class="btn btn-sec" id="obBack">← Peeche</button><button class="btn btn-green" id="obNext">Aage →</button></div>`;
+        body.querySelectorAll(".choice-btn").forEach(b => b.onclick = () => { obDraft.level = b.dataset.id; renderOnboarding(); });
+        document.getElementById("obBack").onclick = () => { obStep = 0; renderOnboarding(); };
+        document.getElementById("obNext").onclick = () => { obStep = 2; renderOnboarding(); };
+      } else if (obStep === 2) {
+        body.innerHTML = `<div class="ob-title">Aap English kyun seekhna chahti hain?</div><div class="ob-sub">Jo chunoge, usi ke real sentences sikhaungi.</div>
+          <div class="choice-list">${OB_GOALS.map(x => `<button class="choice-btn ${obDraft.goal === x.id ? "sel" : ""}" data-id="${x.id}"><strong>${x.t}</strong><span>${x.d}</span></button>`).join("")}</div>
+          <div class="row between"><button class="btn btn-sec" id="obBack">← Peeche</button><button class="btn btn-green" id="obNext">Aage →</button></div>`;
+        body.querySelectorAll(".choice-btn").forEach(b => b.onclick = () => { obDraft.goal = b.dataset.id; renderOnboarding(); });
+        document.getElementById("obBack").onclick = () => { obStep = 1; renderOnboarding(); };
+        document.getElementById("obNext").onclick = () => { obStep = 3; renderOnboarding(); };
+      } else {
+        body.innerHTML = `<div class="ob-title">Roz kitna time de sakti hain?</div><div class="ob-sub">Bas start dabao — aapka Day 1 course turant ready!</div>
+          <div class="choice-list">${OB_MINS.map(x => `<button class="choice-btn ${obDraft.mins === x.id ? "sel" : ""}" data-id="${x.id}"><strong>${x.t}</strong><span>${x.d}</span></button>`).join("")}</div>
+          <div class="row between"><button class="btn btn-sec" id="obBack">← Peeche</button><button class="btn btn-green" id="obFinish">🚀 Mera Course Shuru Karo</button></div>`;
+        body.querySelectorAll(".choice-btn").forEach(b => b.onclick = () => { obDraft.mins = parseInt(b.dataset.id, 10); renderOnboarding(); });
+        document.getElementById("obBack").onclick = () => { obStep = 2; renderOnboarding(); };
+        document.getElementById("obFinish").onclick = () => {
+          profile = { name: obDraft.name, level: obDraft.level, goal: obDraft.goal, mins: obDraft.mins, completedDays: [], course: buildStarterCourse(obDraft) };
+          STORE.set("sp_profile", profile);
+          toast(`Welcome ${profile.name}! Aapka course ready hai!`);
+          renderHome(); showView("view-home");
+          speak(`Hello ${profile.name}! Welcome to your English course. Let's start Day one together!`);
+        };
+      }
+    }
 
-      async function doPractice(shouldSpeakFirst) {
-        ensureCtx();
-        repeatBtn.disabled = speakBtn.disabled = true;
-        stopBtn.classList.remove("hidden");
-        fb.classList.remove("hidden", "good", "retry");
-        try {
-          if (shouldSpeakFirst) {
-            fb.className = "p-feedback";
-            fb.innerHTML = "🔊 <strong>Tutor bol rahi hai... dhyan se suno!</strong>";
-            await speak(item.en, parseFloat(settings.rate) || 0.88);
-          }
-          await waitEcho(sec => {
-            fb.className = "p-feedback";
-            fb.innerHTML = `🤫 Echo wait <strong>${sec}s</strong>... Beep par bolna!`;
-          });
-          fb.className = "p-feedback listening";
-          fb.innerHTML = `🎤 <strong>Ab aapki baari! Bolo:</strong> "${esc(item.en)}"`;
-          const { heard, blocked } = await listenOnce("en-IN", txt => {
-            fb.innerHTML = `🎤 Sun rahi hoon: <em>${esc(txt)}</em>`;
-          });
-          stopBtn.classList.add("hidden");
+    // ======== STEP 2: HOME / MY COURSE ========
+    const GOAL_LBL = { daily: "Daily Life", office: "Office & Interview", travel: "Travel & IELTS" };
+    const LVL_LBL = { zero: "Zero Level", beginner: "Beginner", medium: "Medium" };
 
-          if (!heard) {
-            fb.className = "p-feedback retry";
-            fb.innerHTML = blocked
-              ? `📱 Phone browser ne auto-mic rok diya — niche <strong>"🎤 Sirf Bolo"</strong> button seedha dabao!`
-              : `Aawaz nahi mili — <strong>"🎤 Sirf Bolo"</strong> dabakar dobara koshish karo!`;
-            return;
-          }
+    function nextIncompleteDayIdx() {
+      const done = new Set(profile.completedDays || []);
+      const idx = profile.course.findIndex(d => !done.has(d.day));
+      return idx === -1 ? profile.course.length - 1 : idx;
+    }
 
-          const res = checkWords(item.en, heard);
-          const chips = res.out.map(r => `<span class="word-chip ${r.status}" data-w="${esc(r.target)}">${esc(r.target)}</span>`).join(" ");
-          const wrong = res.out.filter(r => r.status !== "ok").slice(0, 3);
-
-          if (res.acc >= 80) {
-            playBeep("good");
-            fb.className = "p-feedback good";
-            fb.innerHTML = `<div><strong>🎉 Shabash! ${res.acc}% bilkul sahi bola!</strong></div><div style="margin:6px 0;">${chips}</div><div style="font-size:0.82rem; color:#a7f3d0;">Aapne bola: "${esc(heard)}"</div>`;
-            speak("Great job! Very nice!");
-          } else {
-            playBeep("retry");
-            fb.className = "p-feedback retry";
-            const fixesHtml = wrong.map(w => {
-              const off = PHONETICS[w.clean];
-              const say = off ? off.say : w.clean.toUpperCase();
-              const tip = off ? off.tip : (w.heard ? `Mic ne "${w.heard}" suna — dheere aur saaf bolo.` : `Yeh word miss hua — slow sun kar dobara bolo.`);
-              return `<div class="fix-row" data-fix="${esc(w.clean)}">
-                <div><strong style="color:#fca5a5;">${esc(w.target)}</strong> → <span style="color:#7dd3fc; font-weight:700;" class="fsay">${esc(say)}</span><br/><small style="color:#cbd5e1;" class="ftip">${esc(tip)}</small></div>
-                <button class="btn btn-sec btn-sm hear-w" data-w="${esc(w.target)}">🐢 Suno</button>
-              </div>`;
-            }).join("");
-            fb.innerHTML = `<div><strong>💡 ${res.acc}% — Galat words yahan se seekho:</strong></div><div style="margin:6px 0;">${chips}</div><div style="font-size:0.82rem; color:#cbd5e1;">Aapne bola: "${esc(heard)}"</div>${fixesHtml}`;
-            fb.querySelectorAll(".hear-w").forEach(b => b.onclick = () => speak(b.dataset.w, 0.6));
-
-            if (wrong[0]) { await speak("Let's say it slowly.", 0.95); await speak(wrong[0].target, 0.6); }
-
-            if (settings.apiKey && wrong.length) {
-              try {
-                const list = wrong.map(w => `"${w.target}" (heard "${w.heard || "missed"}")`).join(", ");
-                const raw = await askGemini("English pronunciation teacher for Hindi speakers. Valid JSON array only.", [{ role: "user", parts: [{ text: `Sentence: "${item.en}". Wrong: ${list}. Return JSON: [{"word":"...","say":"KUMF-tuh-buhl","tip":"1 short Hinglish tip"}]` }] }], 0.3, true);
-                const arr = parseJsonSafe(raw);
-                if (Array.isArray(arr)) arr.forEach(a => {
-                  const row = fb.querySelector(`[data-fix="${String(a.word || "").toLowerCase().replace(/[^a-z0-9']/g, "")}"]`);
-                  if (row) { if (a.say) row.querySelector(".fsay").textContent = a.say; if (a.tip) row.querySelector(".ftip").textContent = a.tip; }
-                });
-              } catch (_) {}
-            }
-          }
-          fb.querySelectorAll(".word-chip").forEach(el => el.onclick = () => speak(el.dataset.w, 0.6));
-          chatArea.scrollTop = chatArea.scrollHeight;
-        } finally {
-          stopBtn.classList.add("hidden");
-          repeatBtn.disabled = speakBtn.disabled = false;
-        }
+    function renderHome() {
+      const done = new Set(profile.completedDays || []);
+      const nextIdx = nextIncompleteDayIdx();
+      const nextDay = profile.course[nextIdx];
+      document.getElementById("hdrSub").textContent = `${profile.name} • ${done.size}/${profile.course.length} Days done`;
+      document.getElementById("homeGreeting").textContent = `Namaste, ${profile.name}! 👋`;
+      document.getElementById("homeSub").textContent = nextDay && !done.has(nextDay.day)
+        ? `Aaj aapka Day ${nextDay.day}: "${nextDay.title}" ready hai.`
+        : "Saare days complete! Niche '+ AI se Agla Day Banao' dabao.";
+      document.getElementById("homePills").innerHTML = `
+        <span class="meta-pill">${LVL_LBL[profile.level] || "Beginner"}</span>
+        <span class="meta-pill">${GOAL_LBL[profile.goal] || "Daily Life"}</span>
+        <span class="meta-pill">${profile.mins || 10} min / din</span>
+        <span class="meta-pill">✅ ${done.size} Done</span>`;
+      const startBtn = document.getElementById("homeStartBtn");
+      if (nextDay && !done.has(nextDay.day)) {
+        startBtn.textContent = `▶ Day ${nextDay.day} Shuru Karo`;
+        startBtn.onclick = () => startLesson(nextIdx);
+      } else {
+        startBtn.textContent = `🔁 Day 1 Dobara Practice Karo`;
+        startBtn.onclick = () => startLesson(0);
       }
 
-      repeatBtn.onclick = () => doPractice(true);
-      speakBtn.onclick = () => doPractice(false);
-      return card;
+      document.getElementById("daysList").innerHTML = profile.course.map((d, idx) => {
+        const isDone = done.has(d.day), isAct = idx === nextIdx && !isDone;
+        return `<div class="day-card ${isDone ? "done" : isAct ? "active" : ""}" data-idx="${idx}">
+          <div class="day-num">${isDone ? "✓" : "D" + d.day}</div>
+          <div class="day-info"><strong>Day ${d.day}: ${esc(d.title)}</strong><span>${esc(d.desc)} • ${d.sentences.length} sentences</span></div>
+          <span style="color:var(--muted); font-weight:700;">→</span>
+        </div>`;
+      }).join("");
+      document.querySelectorAll(".day-card").forEach(el => el.onclick = () => startLesson(parseInt(el.dataset.idx, 10)));
     }
 
-    function addUserMsg(text) {
-      const wrap = document.createElement("div"); wrap.className = "msg user";
-      wrap.innerHTML = `<div class="bubble">${esc(text)}</div>`;
-      chatArea.appendChild(wrap); chatArea.scrollTop = chatArea.scrollHeight;
-    }
-
-    function addTutorMsg({ message, sentences = [], next_tip = "" }) {
-      const wrap = document.createElement("div"); wrap.className = "msg tutor";
-      const bubble = document.createElement("div"); bubble.className = "bubble";
-      const msgDiv = document.createElement("div");
-      msgDiv.innerHTML = esc(message || "").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br/>");
-      bubble.appendChild(msgDiv);
-      (sentences || []).forEach(s => { if (s && s.en) bubble.appendChild(buildPracticeCard(s)); });
-      if (next_tip) { const tip = document.createElement("div"); tip.className = "next-tip"; tip.innerHTML = `💡 ${esc(next_tip)}`; bubble.appendChild(tip); }
-      wrap.appendChild(bubble); chatArea.appendChild(wrap); chatArea.scrollTop = chatArea.scrollHeight;
-      return wrap;
-    }
-
-    let history = [], busy = false;
-    function showWelcome() {
-      history = []; chatArea.innerHTML = "";
-      addTutorMsg({
-        message: "Namaste! Main aapki personal English Tutor hoon. Kisi bhi topic par pucho — Hindi, Hinglish ya English mein. Shuru karne ke liye niche **▶ Suno & Peeche Bolo** dabao!",
-        sentences: [
-          { en: "Hi! I want to learn fluent English.", hi: "Namaste! Main saaf English bolna seekhna chahta/chahti hoon.", say: "hai • ai wont too lern FLOO-uhnt ING-lish" },
-          { en: "Could you please speak a little slowly?", hi: "Kya aap thoda dheere bol sakte hain?", say: "kood yoo pleez speek uh LIT-uhl SLOH-lee" }
-        ],
-        next_tip: "Niche kisi topic par click karo ya apna sawaal likh kar / bol kar pucho!"
-      });
-      const chips = document.createElement("div"); chips.className = "welcome-chips";
-      [
-        "Shuruvaat se English bolna sikhao (Day 1)",
-        "Daily life ke 3 English sentences Hindi ke saath",
-        "Office aur interview ke liye English sikhao",
-        "Market mein shopping ki English sikhao",
-        "Comfortable, Vegetable, Wednesday sahi kaise bolein?"
-      ].forEach(label => {
-        const b = document.createElement("span"); b.className = "chip"; b.textContent = label;
-        b.onclick = () => { userInput.value = label; sendMessage(); };
-        chips.appendChild(b);
-      });
-      chatArea.appendChild(chips);
-    }
-    showWelcome();
-
-    document.getElementById("newChatBtn").onclick = () => {
-      window.speechSynthesis && window.speechSynthesis.cancel();
-      if (activeRec) { try { activeRec.abort(); } catch (_) {} activeRec = null; }
-      showWelcome(); toast("Naya lesson shuru!");
-    };
-
-    async function sendMessage() {
-      if (busy) return;
-      const text = userInput.value.trim();
-      if (!text) { toast("Koi sawaal likho ya 🎤 Poocho dabao!", true); return; }
-      if (!settings.apiKey) { openSettings(); toast("Pehle ⚙️ Settings mein apni free Gemini API key daalein!", true); return; }
-      ensureCtx(); busy = true; sendBtn.disabled = true; sendBtn.textContent = "...";
-      userInput.value = ""; addUserMsg(text); history.push({ role: "user", parts: [{ text }] });
-      const waitWrap = document.createElement("div"); waitWrap.className = "msg tutor";
-      waitWrap.innerHTML = `<div class="bubble"><span class="spinner"></span> &nbsp;Tutor soch rahi hai...</div>`;
-      chatArea.appendChild(waitWrap); chatArea.scrollTop = chatArea.scrollHeight;
-      statusBar.textContent = "Tutor jawab bana rahi hai...";
+    document.getElementById("genMoreDayBtn").onclick = async () => {
+      if (!settings.apiKey) { openSettings(); toast("Naye AI lessons ke liye API key save karein!", true); return; }
+      const btn = document.getElementById("genMoreDayBtn"); btn.disabled = true; btn.textContent = "⏳ Ban raha hai...";
+      const nextNum = profile.course.length + 1;
+      const prevTitles = profile.course.map(d => d.title).join(", ");
       try {
-        const sys = `You are a warm, patient personal English speaking tutor for an Indian learner who speaks Hindi/Hinglish.
-They can ask about ANY topic in Hindi, Hinglish, or English (daily life, travel, office, grammar, pronunciation, meaning of any sentence, or conversation).
-Rules:
-1. Keep "message" short and simple in friendly Hinglish (2-4 lines max). Gently fix any broken English they wrote.
-2. Give 1 to 3 practical English sentences inside "sentences" so they can listen & repeat behind you:
-   - "en": natural spoken English sentence
-   - "hi": exact simple Hindi meaning (in Hinglish/Hindi)
-   - "say": easy syllable sound guide like "kood yoo pleez ri-PEET that"
-3. Give 1 short encouraging line in "next_tip".
-4. Output JSON ONLY: {"message":"...","sentences":[{"en":"...","hi":"...","say":"..."}],"next_tip":"..."}`;
-        const raw = await askGemini(sys, history.slice(-14), 0.65, true);
-        waitWrap.remove();
-        const parsed = parseJsonSafe(raw);
-        if (parsed && typeof parsed === "object" && (parsed.message || Array.isArray(parsed.sentences))) {
-          history.push({ role: "model", parts: [{ text: raw }] });
-          addTutorMsg(parsed);
-          if (settings.autoSpeak) {
-            const toRead = (parsed.sentences && parsed.sentences[0] && parsed.sentences[0].en) ? parsed.sentences[0].en : parsed.message;
-            speak(toRead, parseFloat(settings.rate) || 0.9);
-          }
-        } else {
-          history.push({ role: "model", parts: [{ text: raw }] });
-          addTutorMsg({ message: raw, sentences: [] });
-          if (settings.autoSpeak) speak(raw, parseFloat(settings.rate) || 0.9);
-        }
-        statusBar.textContent = "Sentence par '▶ Suno & Peeche Bolo' dabao! (" + activeModel + ")";
-      } catch (err) {
-        waitWrap.remove(); history.pop();
-        addTutorMsg({ message: "⚠️ " + err.message, sentences: [] });
-        statusBar.textContent = "Error — dobara try karo.";
-      } finally { busy = false; sendBtn.disabled = false; sendBtn.textContent = "Bhejo"; }
-    }
-
-    sendBtn.onclick = sendMessage;
-    userInput.onkeydown = e => { if (e.key === "Enter") sendMessage(); };
-
-    askMicBtn.onclick = async () => {
-      if (busy) return;
-      if (askMicActive) { stopActiveRec(); return; }
-      ensureCtx(); askMicActive = true;
-      askMicBtn.textContent = "⏹ Roko"; askMicBtn.className = "btn btn-red";
-      statusBar.textContent = "🎤 Boliye — koi bhi sawaal ya topic...";
-      const { heard } = await listenOnce("en-IN", txt => { userInput.value = txt; });
-      askMicActive = false;
-      askMicBtn.textContent = "🎤 Poocho"; askMicBtn.className = "btn btn-green";
-      if (heard) { userInput.value = heard; sendMessage(); }
-      else { statusBar.textContent = "Aawaz nahi mili — dobara dabao ya type karo."; }
+        const prompt = `Create Day ${nextNum} English speaking lesson for Indian learner "${profile.name}" (Level: ${profile.level}, Goal: ${GOAL_LBL[profile.goal]}). Avoid repeating: ${prevTitles}.
+Return STRICT JSON only:
+{"title":"short Hinglish/English title","desc":"1 short line","sentences":[{"en":"...","hi":"Hindi meaning","say":"easy syllable guide like kood yoo pleez"}]}`;
+        const raw = await askGemini("Expert English curriculum designer for Hindi speakers. Valid JSON only (4-5 sentences).", [{ role: "user", parts: [{ text: prompt }] }], 0.7, true);
+        const obj = parseJsonSafe(raw);
+        if (!obj || !Array.isArray(obj.sentences) || !obj.sentences.length) throw new Error("Lesson banne mein dikkat aayi.");
+        profile.course.push({ day: nextNum, title: obj.title || "Practice Lesson", desc: obj.desc || "Naye sentences", sentences: obj.sentences });
+        STORE.set("sp_profile", profile); renderHome(); toast(`🎉 Day ${nextNum} add ho gaya!`);
+      } catch (e) { toast(e.message, true); }
+      finally { btn.disabled = false; btn.textContent = "+ AI se Agla Day Banao"; }
     };
 
+    // ======== STEP 3: GUIDED LESSON PLAYER ========
+    let curDayIdx = 0, curSenIdx = 0;
+    function startLesson(dayIdx) {
+      curDayIdx = dayIdx; curSenIdx = 0;
+      document.getElementById("lessonCard").classList.remove("hidden");
+      document.getElementById("lessonDoneCard").classList.add("hidden");
+      showView("view-lesson");
+      renderSentence();
+    }
+
+    function renderSentence() {
+      const day = profile.course[curDayIdx];
+      const s = day.sentences[curSenIdx];
+      document.getElementById("lessonTitle").textContent = `Day ${day.day}: ${day.title}`;
+      document.getElementById("lessonCount").textContent = `${curSenIdx + 1} / ${day.sentences.length}`;
+      document.getElementById("lessonProg").style.width = Math.round(((curSenIdx + 1) / day.sentences.length) * 100) + "%";
+      document.getElementById("lEn").textContent = s.en;
+      document.getElementById("lHi").textContent = s.hi ? `Hindi: ${s.hi}` : "";
+      document.getElementById("lSay").textContent = s.say ? `Kaise bolein: ${s.say}` : "";
+      document.getElementById("lSay").classList.toggle("hidden", !s.say);
+      document.getElementById("lFeedback").classList.add("hidden");
+      document.getElementById("lPrevBtn").disabled = curSenIdx === 0;
+      document.getElementById("lNextBtn").textContent = curSenIdx + 1 >= day.sentences.length ? "Day Complete ✓" : "Agla Sentence →";
+    }
+
+    document.getElementById("lessonBackBtn").onclick = () => { renderHome(); showView("view-home"); };
+    document.getElementById("lListenBtn").onclick = () => { ensureCtx(); speak(profile.course[curDayIdx].sentences[curSenIdx].en, parseFloat(settings.rate) || 0.9); };
+    document.getElementById("lSlowBtn").onclick = () => { ensureCtx(); speak(profile.course[curDayIdx].sentences[curSenIdx].en, 0.62); };
+    document.getElementById("lStopBtn").onclick = () => { stopRec(); window.speechSynthesis && window.speechSynthesis.cancel(); };
+    document.getElementById("lPrevBtn").onclick = () => { if (curSenIdx > 0) { curSenIdx--; renderSentence(); } };
+    document.getElementById("lNextBtn").onclick = () => {
+      const day = profile.course[curDayIdx];
+      if (curSenIdx + 1 < day.sentences.length) { curSenIdx++; renderSentence(); }
+      else finishDay(day);
+    };
+
+    function finishDay(day) {
+      if (!profile.completedDays.includes(day.day)) { profile.completedDays.push(day.day); STORE.set("sp_profile", profile); }
+      document.getElementById("lessonCard").classList.add("hidden");
+      document.getElementById("lessonDoneCard").classList.remove("hidden");
+      document.getElementById("doneTitle").textContent = `🎉 Shabash ${profile.name}! Day ${day.day} Complete!`;
+      document.getElementById("doneSub").textContent = `"${day.title}" ke saare sentences aapne practice kar liye!`;
+      playBeep("good"); speak(`Amazing work ${profile.name}! You completed Day ${day.day}!`);
+    }
+    document.getElementById("doneCourseBtn").onclick = () => { renderHome(); showView("view-home"); };
+
+    async function practiceCurrent(speakFirst) {
+      ensureCtx();
+      const s = profile.course[curDayIdx].sentences[curSenIdx];
+      const fb = document.getElementById("lFeedback");
+      const rBtn = document.getElementById("lRepeatBtn"), sBtn = document.getElementById("lSpeakOnlyBtn"), stopBtn = document.getElementById("lStopBtn");
+      rBtn.disabled = sBtn.disabled = true; stopBtn.classList.remove("hidden");
+      fb.classList.remove("hidden", "good", "retry");
+      try {
+        if (speakFirst) {
+          fb.className = "fb-box"; fb.innerHTML = "🔊 <strong>Tutor bol rahi hai... dhyan se suno!</strong>";
+          await speak(s.en, parseFloat(settings.rate) || 0.88);
+        }
+        await waitEcho(sec => { fb.className = "fb-box"; fb.innerHTML = `🤫 Echo wait <strong>${sec}s</strong>... Beep par bolo!`; });
+        fb.className = "fb-box listening"; fb.innerHTML = `🎤 <strong>Ab aapki baari! Bolo:</strong><br/>"${esc(s.en)}"`;
+        const { heard, blocked } = await listenOnce(txt => { fb.innerHTML = `🎤 Sun rahi hoon: <em>${esc(txt)}</em>`; });
+        stopBtn.classList.add("hidden");
+        if (!heard) {
+          fb.className = "fb-box retry";
+          fb.innerHTML = blocked ? `📱 Phone ne auto-mic roka — <strong>"🎤 Sirf Bolo"</strong> seedha dabao!` : `Aawaz nahi mili — <strong>"🎤 Sirf Bolo"</strong> dabakar dobara bolo!`;
+          return;
+        }
+        const res = checkWords(s.en, heard);
+        const chips = res.out.map(r => `<span class="word-chip ${r.status}" data-w="${esc(r.target)}">${esc(r.target)}</span>`).join(" ");
+        const wrong = res.out.filter(r => r.status !== "ok").slice(0, 3);
+        if (res.acc >= 80) {
+          playBeep("good"); fb.className = "fb-box good";
+          fb.innerHTML = `<strong>🎉 Shabash ${esc(profile.name)}! ${res.acc}% Bilkul Sahi!</strong><div style="margin:6px 0;">${chips}</div><small style="color:#a7f3d0;">Aapne bola: "${esc(heard)}" — ab <strong>Agla Sentence →</strong> dabao!</small>`;
+          speak("Great job! Perfect!");
+        } else {
+          playBeep("retry"); fb.className = "fb-box retry";
+          const fixes = wrong.map(w => {
+            const off = PHONETICS[w.clean];
+            return `<div class="fix-row" data-fix="${esc(w.clean)}"><div><strong style="color:#fca5a5;">${esc(w.target)}</strong> → <span style="color:#7dd3fc; font-weight:700;" class="fsay">${esc(off ? off.say : w.clean.toUpperCase())}</span><br/><small style="color:#cbd5e1;" class="ftip">${esc(off ? off.tip : "Slow sun kar dobara bolo.")}</small></div><button class="btn btn-sec btn-sm hear-w" data-w="${esc(w.target)}">🐢</button></div>`;
+          }).join("");
+          fb.innerHTML = `<strong>💡 ${res.acc}% — Koi baat nahi! In words ko theek karte hain:</strong><div style="margin:6px 0;">${chips}</div><small>Aapne bola: "${esc(heard)}"</small>${fixes}`;
+          fb.querySelectorAll(".hear-w").forEach(b => b.onclick = () => speak(b.dataset.w, 0.6));
+          if (wrong[0]) { await speak("Almost there! Listen slowly.", 0.95); await speak(wrong[0].target, 0.6); }
+          if (settings.apiKey && wrong.length) {
+            try {
+              const raw = await askGemini("Pronunciation teacher for Hindi speakers. JSON array only.", [{ role: "user", parts: [{ text: `Sentence: "${s.en}". Wrong: ${wrong.map(w => w.target).join(", ")}. JSON: [{"word":"...","say":"KUMF-tuh-buhl","tip":"1 short Hinglish tip"}]` }] }], 0.3, true);
+              const arr = parseJsonSafe(raw);
+              if (Array.isArray(arr)) arr.forEach(a => { const row = fb.querySelector(`[data-fix="${String(a.word || "").toLowerCase().replace(/[^a-z0-9']/g, "")}"]`); if (row) { if (a.say) row.querySelector(".fsay").textContent = a.say; if (a.tip) row.querySelector(".ftip").textContent = a.tip; } });
+            } catch (_) {}
+          }
+        }
+        fb.querySelectorAll(".word-chip").forEach(el => el.onclick = () => speak(el.dataset.w, 0.6));
+      } finally { stopBtn.classList.add("hidden"); rBtn.disabled = sBtn.disabled = false; }
+    }
+    document.getElementById("lRepeatBtn").onclick = () => practiceCurrent(true);
+    document.getElementById("lSpeakOnlyBtn").onclick = () => practiceCurrent(false);
+
+    // ======== STEP 4: ASK ANY EXTRA TOPIC ========
+    let askHistory = [], askBusy = false, askMicOn = false;
+    const askLog = document.getElementById("askLog"), askInput = document.getElementById("askInput"), askMicBtn = document.getElementById("askMicBtn");
+
+    function ensureAskWelcome() {
+      if (askLog.children.length) return;
+      addAskTutor({ message: `Namaste ${profile?.name || ""}! Course ke alawa koi bhi topic ya sawaal Hindi, Hinglish ya English mein pucho — main uski English + Hindi + bolna sab sikhaungi!`, sentences: [] });
+    }
+    function addAskUser(t) { const d = document.createElement("div"); d.className = "msg user"; d.innerHTML = `<div class="bubble">${esc(t)}</div>`; askLog.appendChild(d); askLog.scrollTop = askLog.scrollHeight; }
+    function addAskTutor({ message, sentences = [] }) {
+      const d = document.createElement("div"); d.className = "msg tutor";
+      const sens = (sentences || []).map((s, idx) => `<div class="mini-sen"><div class="en">${esc(s.en)}</div>${s.hi ? `<div class="hi">Hindi: ${esc(s.hi)}</div>` : ""}${s.say ? `<div class="say">Kaise bolein: ${esc(s.say)}</div>` : ""}<div class="row"><button class="btn btn-sec btn-sm m-listen" data-i="${idx}">🔊 Suno</button><button class="btn btn-green btn-sm m-rep" data-i="${idx}">▶ Peeche Bolo</button></div><div class="m-fb" style="margin-top:6px; font-size:0.83rem;"></div></div>`).join("");
+      d.innerHTML = `<div class="bubble"><div>${esc(message || "").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\n/g, "<br/>")}</div>${sens}</div>`;
+      d.querySelectorAll(".m-listen").forEach(b => b.onclick = () => speak(sentences[b.dataset.i].en, 0.9));
+      d.querySelectorAll(".m-rep").forEach(b => b.onclick = async () => {
+        const s = sentences[b.dataset.i], fb = b.closest(".mini-sen").querySelector(".m-fb");
+        ensureCtx(); fb.textContent = "🔊 Suno..."; await speak(s.en, 0.88);
+        await waitEcho(sec => fb.textContent = `Echo wait ${sec}s...`);
+        fb.textContent = "🎤 Ab bolo...";
+        const { heard } = await listenOnce(t => fb.textContent = "Sun rahi hoon: " + t);
+        if (!heard) { fb.textContent = "Aawaz nahi mili — dobara dabao."; return; }
+        const res = checkWords(s.en, heard);
+        fb.innerHTML = res.acc >= 80 ? `<span style="color:#6ee7b7;">🎉 ${res.acc}% Bilkul sahi!</span>` : `<span style="color:#fde68a;">💡 ${res.acc}% — Sun kar dobara bolo: "${esc(heard)}"</span>`;
+        if (res.acc >= 80) speak("Great job!"); else playBeep("retry");
+      });
+      askLog.appendChild(d); askLog.scrollTop = askLog.scrollHeight;
+    }
+
+    async function sendAsk() {
+      if (askBusy) return;
+      const t = askInput.value.trim(); if (!t) return;
+      if (!settings.apiKey) { openSettings(); toast("Pehle ⚙️ Settings mein API key daalein!", true); return; }
+      ensureCtx(); askBusy = true; askInput.value = ""; addAskUser(t); askHistory.push({ role: "user", parts: [{ text: t }] });
+      const w = document.createElement("div"); w.className = "msg tutor"; w.innerHTML = `<div class="bubble"><span class="spinner"></span> Soch rahi hoon...</div>`;
+      askLog.appendChild(w); askLog.scrollTop = askLog.scrollHeight;
+      try {
+        const sys = `You are a friendly personal English tutor for "${profile?.name || "learner"}" (Level: ${profile?.level || "beginner"}, Goal: ${GOAL_LBL[profile?.goal] || "Daily Life"}). Answer ANY topic in Hindi/Hinglish/English. Output STRICT JSON only: {"message":"short clear Hinglish answer (2-3 lines)","sentences":[{"en":"...","hi":"Hindi meaning","say":"easy syllable guide"}]}`;
+        const raw = await askGemini(sys, askHistory.slice(-12), 0.65, true); w.remove();
+        const p = parseJsonSafe(raw);
+        if (p && (p.message || p.sentences)) { askHistory.push({ role: "model", parts: [{ text: raw }] }); addAskTutor(p); if (p.sentences?.[0]?.en) speak(p.sentences[0].en, 0.9); }
+        else { askHistory.push({ role: "model", parts: [{ text: raw }] }); addAskTutor({ message: raw, sentences: [] }); }
+      } catch (e) { w.remove(); askHistory.pop(); addAskTutor({ message: "⚠️ " + e.message, sentences: [] }); }
+      finally { askBusy = false; }
+    }
+    document.getElementById("askSendBtn").onclick = sendAsk;
+    askInput.onkeydown = e => { if (e.key === "Enter") sendAsk(); };
+    askMicBtn.onclick = async () => {
+      if (askMicOn) { stopRec(); return; }
+      ensureCtx(); askMicOn = true; askMicBtn.textContent = "⏹"; askMicBtn.className = "btn btn-red btn-sm";
+      const { heard } = await listenOnce(t => askInput.value = t);
+      askMicOn = false; askMicBtn.textContent = "🎤"; askMicBtn.className = "btn btn-green btn-sm";
+      if (heard) { askInput.value = heard; sendAsk(); }
+    };
+
+    // ======== SETTINGS MODAL ========
     function openSettings() {
       document.getElementById("apiKeyInput").value = settings.apiKey;
       const sel = document.getElementById("modelSelect");
-      if (!Array.from(sel.options).some(o => o.value === settings.model)) {
-        const o = document.createElement("option"); o.value = settings.model; o.textContent = settings.model; sel.appendChild(o);
-      }
+      if (!Array.from(sel.options).some(o => o.value === settings.model)) { const o = document.createElement("option"); o.value = settings.model; o.textContent = settings.model; sel.appendChild(o); }
       sel.value = settings.model;
-      document.getElementById("rateRange").value = settings.rate;
-      document.getElementById("rateLbl").textContent = settings.rate + "x";
-      document.getElementById("gapRange").value = settings.echoGapSec;
-      document.getElementById("gapLbl").textContent = settings.echoGapSec + "s";
-      document.getElementById("autoSpeakInput").checked = settings.autoSpeak !== false;
+      document.getElementById("rateRange").value = settings.rate; document.getElementById("rateLbl").textContent = settings.rate + "x";
+      document.getElementById("gapRange").value = settings.echoGapSec; document.getElementById("gapLbl").textContent = settings.echoGapSec + "s";
       document.getElementById("beepInput").checked = settings.beepEnabled !== false;
       document.getElementById("diagBox").classList.add("hidden");
       document.getElementById("settingsModal").classList.remove("hidden");
     }
     document.getElementById("settingsBtn").onclick = openSettings;
-    document.getElementById("apiPill").onclick = openSettings;
     document.getElementById("closeSettingsBtn").onclick = () => document.getElementById("settingsModal").classList.add("hidden");
     document.getElementById("rateRange").oninput = e => document.getElementById("rateLbl").textContent = e.target.value + "x";
     document.getElementById("gapRange").oninput = e => document.getElementById("gapLbl").textContent = e.target.value + "s";
-    document.getElementById("testVoiceBtn").onclick = () => {
-      settings.voiceName = document.getElementById("voiceSelect").value;
-      settings.rate = parseFloat(document.getElementById("rateRange").value);
-      speak("Hello! I am your English tutor. Repeat after me.");
+    document.getElementById("redoObBtn").onclick = () => { document.getElementById("settingsModal").classList.add("hidden"); obStep = 0; obDraft = profile ? { name: profile.name, level: profile.level, goal: profile.goal, mins: profile.mins } : obDraft; renderOnboarding(); };
+    document.getElementById("loadModelsBtn").onclick = async () => {
+      const key = document.getElementById("apiKeyInput").value.trim(), msg = document.getElementById("modelMsg");
+      if (!key) { msg.textContent = "Pehle API key paste karo."; return; }
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+        const data = await res.json(); if (!res.ok) throw new Error(data?.error?.message || res.status);
+        const list = (data.models || []).filter(m => (m.supportedGenerationMethods || []).includes("generateContent")).map(m => m.name.replace("models/", "")).filter(n => /^gemini/i.test(n) && !/image|tts|embedding|live/i.test(n));
+        settings.cachedModels = list; STORE.set("sp_settings", settings);
+        const sel = document.getElementById("modelSelect"); sel.innerHTML = list.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+        const best = list.find(n => n === "gemini-3.5-flash-lite") || list.find(n => /flash-lite/i.test(n)) || list[0]; sel.value = best;
+        msg.textContent = `${list.length} models loaded! Best: ${best}`;
+      } catch (e) { msg.textContent = "Error: " + e.message; }
     };
-
     document.getElementById("selfTestBtn").onclick = async () => {
       const box = document.getElementById("diagBox"); box.classList.remove("hidden");
       const lines = [
-        SpeechRecognition ? "✅ Mic Support: Browser ready hai (Chrome/Edge)." : "❌ Mic Support: Chrome browser mein kholein.",
-        ("speechSynthesis" in window) ? `✅ Voice Speaker: Ready (${voices.length} English voices).` : "❌ Voice Speaker: Not supported.",
-        checkWords("I'm going at seven", "I am going at 7").acc === 100 ? "✅ Word Checker: Contractions & numbers OK!" : "⚠️ Word Checker issue.",
-        "🔔 Beep Test: Ding beep bajaya!"
+        SpeechRecognition ? "✅ Mic Support: Ready" : "❌ Mic: Use Chrome/Edge",
+        ("speechSynthesis" in window) ? `✅ Voice: Ready (${voices.length} English voices)` : "❌ Voice: Not supported",
+        checkWords("I'm going at seven", "I am going at 7").acc === 100 ? "✅ Checker: OK" : "⚠️ Checker issue"
       ];
       playBeep("start");
-      box.innerHTML = lines.join("<br/>") + "<br/>⏳ AI Connection test ho raha hai...";
+      box.innerHTML = lines.join("<br/>") + "<br/>⏳ Checking AI...";
       try {
         settings.apiKey = document.getElementById("apiKeyInput").value.trim();
         settings.model = document.getElementById("modelSelect").value;
-        if (!settings.apiKey) lines.push("⚠️ AI Key: Pehle API key paste karein.");
-        else { await askGemini("Reply: OK", [{ role: "user", parts: [{ text: "Hi" }] }], 0.1, false); lines.push(`✅ AI Connection: Working! (${activeModel})`); }
-      } catch (e) { lines.push(`❌ AI Connection: ${esc(e.message)}`); }
+        if (!settings.apiKey) lines.push("⚠️ AI: Key daalein (extra topics & AI days ke liye)");
+        else { await askGemini("Reply: OK", [{ role: "user", parts: [{ text: "Hi" }] }], 0.1, false); lines.push(`✅ AI Connected (${activeModel})`); }
+      } catch (e) { lines.push(`❌ AI: ${esc(e.message)}`); }
       box.innerHTML = lines.join("<br/>");
     };
-
-    document.getElementById("loadModelsBtn").onclick = async () => {
-      const btn = document.getElementById("loadModelsBtn"), msg = document.getElementById("modelMsg");
-      const key = document.getElementById("apiKeyInput").value.trim();
-      if (!key) { msg.textContent = "Pehle API key paste karo."; return; }
-      btn.disabled = true; btn.textContent = "...";
-      try {
-        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
-        const data = await res.json();
-        if (!res.ok) throw new Error(data?.error?.message || res.status);
-        const list = (data.models || []).filter(m => (m.supportedGenerationMethods || []).includes("generateContent"))
-          .map(m => m.name.replace("models/", "")).filter(n => /^gemini/i.test(n) && !/image|tts|embedding|live/i.test(n));
-        if (!list.length) throw new Error("No models found.");
-        settings.cachedModels = list; STORE.set("sp_settings", settings);
-        const sel = document.getElementById("modelSelect");
-        sel.innerHTML = list.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
-        const best = list.find(n => n === "gemini-3.5-flash-lite") || list.find(n => /flash-lite/i.test(n)) || list.find(n => /flash/i.test(n)) || list[0];
-        sel.value = best;
-        msg.textContent = `${list.length} models mil gaye! Best: ${best}`;
-      } catch (e) { msg.textContent = "Error: " + e.message; }
-      finally { btn.disabled = false; btn.textContent = "Load Models"; }
-    };
-
-    document.getElementById("saveSettingsBtn").onclick = async () => {
-      const btn = document.getElementById("saveSettingsBtn"), msg = document.getElementById("modelMsg");
+    document.getElementById("saveSettingsBtn").onclick = () => {
       settings.apiKey = document.getElementById("apiKeyInput").value.trim();
       settings.model = document.getElementById("modelSelect").value;
       settings.voiceName = document.getElementById("voiceSelect").value;
       settings.rate = parseFloat(document.getElementById("rateRange").value);
       settings.echoGapSec = parseFloat(document.getElementById("gapRange").value);
-      settings.autoSpeak = document.getElementById("autoSpeakInput").checked;
       settings.beepEnabled = document.getElementById("beepInput").checked;
-      activeModel = settings.model; STORE.set("sp_settings", settings); updatePill();
-      if (!settings.apiKey) { document.getElementById("settingsModal").classList.add("hidden"); return; }
-      btn.disabled = true; btn.textContent = "Testing..."; msg.textContent = "Connect ho raha hai...";
-      try {
-        await askGemini("Reply: OK", [{ role: "user", parts: [{ text: "Hi" }] }], 0.1, false);
-        toast("✓ Tutor Ready! (" + activeModel + ")");
-        document.getElementById("settingsModal").classList.add("hidden");
-      } catch (e) { msg.textContent = "Error: " + e.message; }
-      finally { btn.disabled = false; btn.textContent = "Save Karo"; }
+      activeModel = settings.model; STORE.set("sp_settings", settings);
+      toast("✓ Settings saved!"); document.getElementById("settingsModal").classList.add("hidden");
     };
+
+    // ======== BOOT ========
+    if (profile && profile.course && profile.course.length) { renderHome(); showView("view-home"); }
+    else { renderOnboarding(); }
   </script>
 </body>
 </html>
